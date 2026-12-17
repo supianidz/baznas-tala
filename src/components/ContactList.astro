@@ -4,11 +4,11 @@ import Icon from './Icon.astro';
 import { isEmail, site, telHref, whatsappDisplay, whatsappLink } from '@/lib/site';
 
 interface Props {
-  /** Grid columns on large screens. */
-  columns?: 2 | 4;
+  /** `wide`: 3 + 2 cards per row on large screens. `narrow`: 2 per row. */
+  layout?: 'wide' | 'narrow';
 }
 
-const { columns = 4 } = Astro.props;
+const { layout = 'wide' } = Astro.props;
 const phoneHref = telHref(site.phone);
 const items = [
   { icon: 'MapPin', label: 'Alamat', value: site.address, href: site.mapsUrl, external: true },
@@ -17,12 +17,19 @@ const items = [
   { icon: 'Mail', label: 'Email', value: site.email, href: isEmail(site.email) ? `mailto:${site.email}` : null },
   { icon: 'Clock', label: 'Jam layanan', value: site.serviceHours, href: null },
 ];
+
+// Five cards: fill every row so no card is left alone at the end.
+const span = (index: number) => {
+  const last = index === items.length - 1;
+  if (layout === 'narrow') return last ? 'sm:col-span-2' : '';
+  return [index < 3 ? 'lg:col-span-2' : 'lg:col-span-3', last ? 'sm:col-span-2 lg:col-span-3' : ''].join(' ');
+};
 ---
 
-<ul class:list={['grid gap-4 sm:grid-cols-2', columns === 4 ? 'lg:grid-cols-5' : 'lg:grid-cols-2']}>
+<ul class:list={['grid gap-4 sm:grid-cols-2', layout === 'wide' && 'lg:grid-cols-6']}>
   {
-    items.map((item) => (
-      <li class="card flex gap-4 p-5">
+    items.map((item, index) => (
+      <li class:list={['card flex gap-4 p-5', span(index)]}>
         <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
           {item.icon === 'whatsapp' ? <BrandIcon name="whatsapp" class="size-5" /> : <Icon name={item.icon} class="size-5" />}
         </span>

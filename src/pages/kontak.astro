@@ -26,7 +26,7 @@ const socials = (Object.keys(SOCIAL_LABELS) as SocialKey[]).map((key) => ({
       <div class="lg:col-span-8">
         <h2 class="text-xl font-extrabold tracking-tight sm:text-2xl">Informasi kontak</h2>
         <div class="mt-5">
-          <ContactList columns={2} />
+          <ContactList layout="narrow" />
         </div>
       </div>
 
@@ -63,7 +63,7 @@ const socials = (Object.keys(SOCIAL_LABELS) as SocialKey[]).map((key) => ({
                       Kunjungi<span class="sr-only"> {item.label}</span>
                     </a>
                   ) : (
-                    <span class="text-sm text-ink-400">[Belum diisi]</span>
+                    <span class="text-sm text-ink-500">[Belum diisi]</span>
                   )}
                 </li>
               ))

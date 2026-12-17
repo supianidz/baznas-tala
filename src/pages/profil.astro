@@ -63,10 +63,10 @@ import { profile, site } from '@/lib/site';
   <section class="section" aria-labelledby="pengurus">
     <div class="container-page">
       <SectionHeading id="pengurus" eyebrow="Struktur organisasi" title="Pimpinan BAZNAS Kabupaten Tanah Laut" />
-      <ul class="mt-10 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-5">
+      <ul class="mt-10 flex flex-wrap justify-center gap-4 md:gap-6">
         {
           profile.leaders.map((leader) => (
-            <li class="card overflow-hidden">
+            <li class="card w-[calc((100%-1rem)/2)] overflow-hidden md:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-6rem)/5)]">
               <img
                 src={leader.photo}
                 alt={`Foto ${leader.name}`}
