@@ -134,6 +134,24 @@
     }
   }
 
+  /* Bottom navigation (below lg) and the space it needs, including the iPhone home bar */
+  .bottom-nav {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .bottom-nav-space {
+    height: calc(4rem + env(safe-area-inset-bottom));
+  }
+
+  /* Floating WhatsApp button sits above the bottom navigation on phones */
+  .fab-whatsapp {
+    bottom: calc(4rem + 1rem + env(safe-area-inset-bottom));
+
+    @media (width >= 64rem) {
+      bottom: calc(1.5rem + env(safe-area-inset-bottom));
+    }
+  }
+
   .btn {
     @apply inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold whitespace-nowrap transition-colors duration-150 select-none;
   }

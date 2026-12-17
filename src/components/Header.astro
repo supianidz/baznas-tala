@@ -3,6 +3,7 @@ import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { zakat } from '@/lib/site';
 import { ZAKAT_PATH } from '@/lib/zakat';
+import { currentPath, isActivePath } from '@/lib/nav';
 
 const NAV = [
   { href: '/', label: 'Beranda' },
@@ -13,8 +14,8 @@ const NAV = [
   { href: '/kontak', label: 'Kontak' },
 ];
 
-const path = Astro.url.pathname.replace(/(?:\/index)?\.html$/, '') || '/';
-const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
+const path = currentPath(Astro.url);
+const isActive = (href: string) => isActivePath(path, href);
 ---
 
 <header class="sticky top-0 z-40 border-b border-ink-100 bg-white/95 backdrop-blur supports-backdrop-filter:bg-white/85">
@@ -43,7 +44,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href 
     </nav>
 
     <div class="flex items-center gap-2">
-      <a href="/donasi" class="btn btn-primary hidden sm:inline-flex" aria-current={isActive('/donasi') ? 'page' : undefined}>
+      <a href="/donasi" class="btn btn-primary hidden lg:inline-flex" aria-current={isActive('/donasi') ? 'page' : undefined}>
         <Icon name="HandHeart" />
         Donasi
       </a>
@@ -78,12 +79,6 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href 
           </li>
         ))
       }
-      <li class="pt-2 sm:hidden">
-        <a href="/donasi" class="btn btn-primary w-full">
-          <Icon name="HandHeart" />
-          Donasi Sekarang
-        </a>
-      </li>
     </ul>
   </nav>
 </header>

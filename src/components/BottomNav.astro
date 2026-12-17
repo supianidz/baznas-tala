@@ -1,0 +1,65 @@
+---
+/**
+ * App-style bottom navigation for phones and tablets (below the lg breakpoint).
+ * Donasi sits in the middle as a raised button. It stays brand green, so each
+ * page keeps gold for its own single key action.
+ */
+import Icon from './Icon.astro';
+import { currentPath, isActivePath } from '@/lib/nav';
+
+const ITEMS = [
+  { href: '/', label: 'Beranda', icon: 'House' },
+  { href: '/program', label: 'Program', icon: 'LayoutGrid' },
+  { href: '/donasi', label: 'Donasi', icon: 'HandHeart', primary: true },
+  { href: '/berita', label: 'Berita', icon: 'Newspaper' },
+  { href: '/kontak', label: 'Kontak', icon: 'Phone' },
+];
+
+const path = currentPath(Astro.url);
+---
+
+<nav
+  aria-label="Navigasi bawah"
+  class="bottom-nav fixed inset-x-0 bottom-0 z-40 border-t border-ink-100 bg-white lg:hidden"
+>
+  <ul class="mx-auto grid h-16 max-w-xl grid-cols-5">
+    {
+      ITEMS.map((item) => {
+        const active = isActivePath(path, item.href);
+        return (
+          <li>
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'group flex h-full flex-col items-center justify-end gap-1 pb-2 text-[11px] leading-none font-semibold transition-colors',
+                active ? 'text-brand-700' : 'text-ink-500 hover:text-ink-800',
+              ]}
+            >
+              {item.primary ? (
+                <span
+                  class:list={[
+                    '-mt-7 inline-flex size-14 items-center justify-center rounded-full text-white shadow-[0_6px_16px_-4px_rgb(17_97_59/0.45)] ring-4 ring-white transition-colors',
+                    active ? 'bg-brand-800' : 'bg-brand-600 group-hover:bg-brand-700',
+                  ]}
+                >
+                  <Icon name={item.icon} class="size-6" strokeWidth={2} />
+                </span>
+              ) : (
+                <span
+                  class:list={[
+                    'inline-flex h-8 w-14 items-center justify-center rounded-full transition-colors',
+                    active ? 'bg-brand-50' : 'group-hover:bg-ink-50',
+                  ]}
+                >
+                  <Icon name={item.icon} class="size-[22px]" strokeWidth={active ? 2 : 1.75} />
+                </span>
+              )}
+              {item.label}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>
