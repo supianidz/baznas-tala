@@ -1,0 +1,315 @@
+# Sveltia CMS configuration for the BAZNAS Kabupaten Tanah Laut website.
+# Reference: https://sveltiacms.app/docs
+# Field names must match the schemas in src/content.config.ts and src/lib/site.ts.
+
+backend:
+  name: github
+  repo: supianidz/baznas-tala
+  branch: main
+  # GitHub sign-in through Sveltia CMS Authenticator (a free Cloudflare Worker).
+  # Deploy https://github.com/sveltia/sveltia-cms-auth, then uncomment and set its URL.
+  # Until then, admins can sign in with a GitHub personal access token.
+  # base_url: https://sveltia-cms-auth.GANTI-NAMA-AKUN.workers.dev
+  commit_messages:
+    create: 'content: add {{collection}} "{{slug}}"'
+    update: 'content: update {{collection}} "{{slug}}"'
+    delete: 'content: delete {{collection}} "{{slug}}"'
+    uploadMedia: 'content: upload "{{path}}"'
+    deleteMedia: 'content: delete "{{path}}"'
+
+app_title: Admin BAZNAS Tanah Laut
+site_url: https://baznastanahlaut.or.id
+display_url: https://baznastanahlaut.or.id
+logo:
+  src: /uploads/placeholder/logo.svg
+
+publish_mode: simple
+
+media_folder: public/uploads
+public_folder: /uploads
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 5242880 # 5 MB
+      slugify_filename: true
+      transformations:
+        # Photos are converted to WebP and resized so pages stay fast.
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+        svg:
+          optimize: true
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: berita
+    label: Berita
+    label_singular: Berita
+    description: Berita, kegiatan, dan pengumuman. Berita terbaru tampil otomatis di beranda.
+    folder: src/content/berita
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    identifier_field: title
+    slug:
+      template: '{{fields.slug}}'
+      editable: false
+    summary: "{{title}} ({{date | date('DD-MM-YYYY')}})"
+    preview_path: berita/{{fields.slug}}
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    fields:
+      - name: title
+        label: Judul
+        widget: string
+        minlength: 5
+        maxlength: 120
+      - name: slug
+        label: Slug (alamat halaman)
+        widget: string
+        unique: true
+        hint: 'Huruf kecil, angka, dan tanda hubung saja. Contoh: penyaluran-bantuan-desember. Menjadi alamat /berita/slug. Jangan diubah setelah terbit.'
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Gunakan huruf kecil, angka, dan tanda hubung tanpa spasi.']
+      - name: date
+        label: Tanggal
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        default: '{{now}}'
+      - name: category
+        label: Kategori
+        widget: select
+        options:
+          - { label: Kegiatan, value: kegiatan }
+          - { label: Penyaluran, value: penyaluran }
+          - { label: Pengumuman, value: pengumuman }
+          - { label: Artikel, value: artikel }
+      - name: image
+        label: Gambar utama
+        widget: image
+        hint: Gunakan foto mendatar (landscape). Foto otomatis diubah ke format WebP.
+      - name: imageAlt
+        label: Keterangan gambar
+        widget: string
+        minlength: 3
+        maxlength: 160
+        hint: Jelaskan isi gambar dalam satu kalimat pendek, untuk pembaca dengan gangguan penglihatan.
+      - name: summary
+        label: Ringkasan
+        widget: text
+        minlength: 20
+        maxlength: 220
+        hint: Satu sampai dua kalimat. Tampil di daftar berita dan hasil pencarian Google.
+      - name: body
+        label: Isi berita
+        widget: markdown
+      - name: published
+        label: Terbitkan
+        widget: boolean
+        default: true
+        hint: Matikan untuk menyimpan sebagai draf. Draf tidak tampil di website.
+      - name: sample
+        label: Konten contoh
+        widget: boolean
+        default: false
+        hint: Hanya untuk konten contoh bawaan. Biarkan mati untuk berita resmi.
+
+  - name: program
+    label: Program
+    label_singular: Program
+    description: Program penyaluran zakat, infak, dan sedekah.
+    folder: src/content/program
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    identifier_field: title
+    slug:
+      template: '{{fields.slug}}'
+      editable: false
+    summary: '{{order}}. {{title}}'
+    preview_path: program/{{fields.slug}}
+    sortable_fields:
+      fields: [order, title]
+      default:
+        field: order
+        direction: ascending
+    fields:
+      - name: title
+        label: Nama program
+        widget: string
+        minlength: 5
+        maxlength: 120
+      - name: slug
+        label: Slug (alamat halaman)
+        widget: string
+        unique: true
+        hint: 'Huruf kecil, angka, dan tanda hubung saja. Contoh: beasiswa-pelajar. Menjadi alamat /program/slug. Jangan diubah setelah terbit.'
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Gunakan huruf kecil, angka, dan tanda hubung tanpa spasi.']
+      - name: category
+        label: Kategori
+        widget: select
+        options:
+          - { label: Pendidikan, value: pendidikan }
+          - { label: Kesehatan, value: kesehatan }
+          - { label: Ekonomi, value: ekonomi }
+          - { label: Kemanusiaan, value: kemanusiaan }
+          - { label: Dakwah, value: dakwah }
+      - name: image
+        label: Gambar utama
+        widget: image
+        hint: Gunakan foto mendatar (landscape). Foto otomatis diubah ke format WebP.
+      - name: imageAlt
+        label: Keterangan gambar
+        widget: string
+        minlength: 3
+        maxlength: 160
+      - name: summary
+        label: Ringkasan
+        widget: text
+        minlength: 20
+        maxlength: 220
+        hint: Satu sampai dua kalimat. Tampil di kartu program dan hasil pencarian Google.
+      - name: order
+        label: Urutan tampil
+        widget: number
+        value_type: int
+        min: 1
+        max: 999
+        default: 10
+        hint: Angka lebih kecil tampil lebih dulu. Tiga program teratas tampil di beranda.
+      - name: body
+        label: Isi program
+        widget: markdown
+      - name: published
+        label: Terbitkan
+        widget: boolean
+        default: true
+        hint: Matikan untuk menyembunyikan program dari website.
+      - name: sample
+        label: Konten contoh
+        widget: boolean
+        default: false
+        hint: Hanya untuk konten contoh bawaan. Biarkan mati untuk program resmi.
+
+  - name: pengaturan
+    label: Pengaturan website
+    description: Identitas lembaga, kontak, rekening donasi, QRIS, dan profil.
+    editor:
+      preview: false
+    files:
+      - name: identitas
+        label: Identitas dan kontak
+        file: src/data/site.json
+        fields:
+          - { name: orgName, label: Nama lembaga, widget: string, minlength: 3 }
+          - { name: shortName, label: Nama singkat, widget: string, minlength: 3 }
+          - { name: tagline, label: Slogan singkat, widget: string, minlength: 3 }
+          - name: description
+            label: Deskripsi website
+            widget: text
+            minlength: 20
+            maxlength: 200
+            hint: Tampil di hasil pencarian Google dan di footer.
+          - { name: heroTitle, label: Judul utama beranda, widget: string, minlength: 10, maxlength: 120 }
+          - { name: heroDescription, label: Deskripsi beranda, widget: text, minlength: 20, maxlength: 300 }
+          - name: logo
+            label: Logo
+            widget: image
+            hint: Logo persegi, sebaiknya SVG atau PNG dengan latar transparan.
+          - { name: address, label: Alamat kantor, widget: text, minlength: 5 }
+          - name: mapsUrl
+            label: Tautan Google Maps
+            widget: string
+            type: url
+            hint: Buka lokasi kantor di Google Maps, pilih Bagikan, lalu salin tautannya ke sini.
+          - { name: phone, label: Telepon kantor, widget: string, minlength: 5 }
+          - name: whatsapp
+            label: Nomor WhatsApp admin
+            widget: string
+            hint: 'Awali dengan 62 tanpa tanda + atau spasi. Contoh: 6281234567890.'
+            pattern: ['^62[0-9]{8,13}$', 'Awali dengan 62, hanya angka, tanpa spasi atau tanda +.']
+          - name: email
+            label: Email
+            widget: string
+            type: email
+          - { name: serviceHours, label: Jam layanan, widget: string, minlength: 5 }
+          - name: social
+            label: Media sosial
+            widget: object
+            hint: Kosongkan akun yang tidak dipakai.
+            fields:
+              - { name: facebook, label: Facebook, widget: string, type: url, required: false }
+              - { name: instagram, label: Instagram, widget: string, type: url, required: false }
+              - { name: youtube, label: YouTube, widget: string, type: url, required: false }
+              - { name: tiktok, label: TikTok, widget: string, type: url, required: false }
+              - { name: x, label: X (Twitter), widget: string, type: url, required: false }
+          - name: previewBanner
+            label: Tampilkan banner versi pratinjau
+            widget: boolean
+            hint: Matikan setelah semua data resmi terisi dan website siap diluncurkan.
+
+      - name: donasi
+        label: Rekening dan QRIS
+        file: src/data/donation.json
+        fields:
+          - name: accounts
+            label: Rekening donasi
+            label_singular: Rekening
+            widget: list
+            min: 1
+            summary: '{{fields.bank}} {{fields.number}} ({{fields.purpose}})'
+            fields:
+              - { name: bank, label: Nama bank, widget: string, minlength: 2 }
+              - name: number
+                label: Nomor rekening
+                widget: string
+                pattern: ['^[0-9 -]{5,30}$', 'Hanya angka, spasi, atau tanda hubung.']
+              - { name: holder, label: Atas nama, widget: string, minlength: 3 }
+              - { name: purpose, label: Peruntukan, widget: string, minlength: 3, hint: 'Contoh: Zakat, atau Infak dan Sedekah.' }
+          - name: qrisImage
+            label: Gambar QRIS
+            widget: image
+            hint: Unggah gambar QRIS resmi dalam format PNG agar kode tetap tajam.
+          - { name: qrisCaption, label: Nama merchant QRIS, widget: string, minlength: 3 }
+          - { name: note, label: Catatan untuk donatur, widget: text, required: false }
+
+      - name: profil
+        label: Profil lembaga
+        file: src/data/profile.json
+        fields:
+          - name: about
+            label: Tentang lembaga
+            label_singular: Paragraf
+            widget: list
+            min: 1
+            field: { name: paragraph, label: Paragraf, widget: text, minlength: 10 }
+          - { name: vision, label: Visi, widget: text, minlength: 5 }
+          - name: missions
+            label: Misi
+            label_singular: Misi
+            widget: list
+            min: 1
+            field: { name: mission, label: Misi, widget: text, minlength: 5 }
+          - name: leaders
+            label: Pengurus
+            label_singular: Pengurus
+            widget: list
+            summary: '{{fields.position}}: {{fields.name}}'
+            fields:
+              - { name: name, label: Nama, widget: string, minlength: 3 }
+              - { name: position, label: Jabatan, widget: string, minlength: 3 }
+              - name: photo
+                label: Foto
+                widget: image
+                hint: Foto persegi (1:1), wajah terlihat jelas.
