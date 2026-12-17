@@ -123,6 +123,8 @@ Di menu **Pengaturan website**:
   email, jam layanan, dan akun media sosial.
   Nomor WhatsApp ditulis dengan awalan 62 tanpa tanda +, misalnya `6281234567890`.
   Kosongkan akun media sosial yang tidak dipakai.
+- **Peta di halaman Kontak**: buka lokasi kantor di Google Maps, pilih **Bagikan**, lalu **Sematkan peta**
+  (Embed a map). Salin HTML-nya dan tempel di isian ini. Kosongkan untuk menyembunyikan peta.
 - **Profil lembaga**: paragraf tentang lembaga, visi, misi, dan daftar pengurus (nama, jabatan, foto).
 
 Setelah semua data resmi terisi, matikan **Tampilkan banner versi pratinjau** agar tulisan kuning di

@@ -13,6 +13,30 @@ import zakatJson from '@/data/zakat.json';
 const uploadPath = z.string().regex(/^\/uploads\/.+\.(?:webp|jpe?g|png|avif|svg)$/i);
 const optionalUrl = z.union([z.literal(''), z.url()]);
 
+/**
+ * Google Maps embed address. Admins may paste either the address or the whole
+ * <iframe> code from Google Maps (Share > Embed a map); only the src is kept.
+ * Only Google Maps embeds are accepted, so the page never frames another site.
+ */
+const mapsEmbedUrl = z.preprocess(
+  (value) => {
+    if (typeof value !== 'string') return value;
+    const src = value.match(/src=["']([^"']+)["']/i)?.[1] ?? value;
+    return src.trim().replace(/&amp;/g, '&');
+  },
+  z.union([
+    z.literal(''),
+    z
+      .url()
+      .refine(
+        (url) =>
+          /^https:\/\/(?:www\.)?google\.com\/maps\/embed\?/.test(url) ||
+          /^https:\/\/(?:www\.|maps\.)?google\.com\/maps\?.*\boutput=embed\b/.test(url),
+        'Isi dengan alamat embed Google Maps (dari Bagikan > Sematkan peta).',
+      ),
+  ]),
+);
+
 const siteSchema = z.object({
   orgName: z.string().min(3),
   shortName: z.string().min(3),
@@ -23,6 +47,7 @@ const siteSchema = z.object({
   logo: uploadPath,
   address: z.string().min(5),
   mapsUrl: z.url(),
+  mapsEmbedUrl: mapsEmbedUrl.optional().default(''),
   phone: z.string().min(5),
   whatsapp: z.string().regex(/^62\d{8,13}$/, 'Nomor WhatsApp harus diawali 62, tanpa spasi atau tanda +.'),
   email: z.string().min(5),

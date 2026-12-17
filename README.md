@@ -98,6 +98,7 @@ Bila diedit langsung di kode:
 | Yang diganti                          | Lokasi                                                   |
 | ------------------------------------- | -------------------------------------------------------- |
 | Nama, slogan, alamat, kontak, medsos  | `src/data/site.json`                                     |
+| Tautan dan peta lokasi kantor         | `mapsUrl` dan `mapsEmbedUrl` di `src/data/site.json` (hanya embed Google Maps) |
 | Logo                                  | Unggah ke `public/uploads/`, lalu ubah `logo` di `site.json` |
 | Rekening dan QRIS                     | `src/data/donation.json` dan gambar di `public/uploads/` |
 | Tentang, visi, misi, pengurus         | `src/data/profile.json`                                  |

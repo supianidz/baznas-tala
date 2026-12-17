@@ -234,6 +234,11 @@ collections:
             widget: string
             type: url
             hint: Buka lokasi kantor di Google Maps, pilih Bagikan, lalu salin tautannya ke sini.
+          - name: mapsEmbedUrl
+            label: Peta di halaman Kontak
+            widget: text
+            required: false
+            hint: 'Di Google Maps buka lokasi kantor, pilih Bagikan, lalu Sematkan peta, salin HTML-nya, dan tempel di sini. Kosongkan untuk menyembunyikan peta.'
           - { name: phone, label: Telepon kantor, widget: string, minlength: 5 }
           - name: whatsapp
             label: Nomor WhatsApp admin

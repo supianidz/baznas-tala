@@ -28,6 +28,35 @@ const socials = (Object.keys(SOCIAL_LABELS) as SocialKey[]).map((key) => ({
         <div class="mt-5">
           <ContactList layout="narrow" />
         </div>
+
+        {
+          site.mapsEmbedUrl && (
+            <div class="mt-10">
+              <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+                <h2 class="text-xl heading-display sm:text-2xl">Lokasi kantor</h2>
+                <a
+                  href={site.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-800"
+                >
+                  Buka di Google Maps
+                  <Icon name="ArrowUpRight" class="size-4" />
+                </a>
+              </div>
+              <div class="card mt-5 overflow-hidden bg-brand-50">
+                <iframe
+                  src={site.mapsEmbedUrl}
+                  title={`Peta lokasi kantor ${site.orgName}`}
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                  class="block aspect-4/3 w-full border-0 sm:aspect-16/9"
+                />
+              </div>
+            </div>
+          )
+        }
       </div>
 
       <div class="space-y-6 lg:col-span-4">
