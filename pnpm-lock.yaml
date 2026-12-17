@@ -14,6 +14,9 @@ importers:
       '@fontsource-variable/plus-jakarta-sans':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource-variable/reem-kufi':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@tailwindcss/typography':
         specifier: ^0.5.20
         version: 0.5.20(tailwindcss@4.3.5)
@@ -290,6 +293,9 @@ packages:
 
   '@fontsource-variable/plus-jakarta-sans@5.3.1':
     resolution: {integrity: sha512-gAU0yNCltN+rvUKNdc5KkVfI8fli4yNd9LFvxQd+EQ7qArbV9CmcfrrDQMZvKYQat6XDqpQSOVZr0OKOJopqEg==}
+
+  '@fontsource-variable/reem-kufi@5.3.1':
+    resolution: {integrity: sha512-1ZrkTr4Y5hBIh8eEE0tVO1HcCle3Yft8zG7BNyu7+qPARUpTmZW4R/0PT1OXu4vzuDeWJMX7H+kBKjfRQG11MQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2136,6 +2142,8 @@ snapshots:
       tslib: 2.9.1
 
   '@fontsource-variable/plus-jakarta-sans@5.3.1': {}
+
+  '@fontsource-variable/reem-kufi@5.3.1': {}
 
   '@img/colour@1.1.0': {}
 

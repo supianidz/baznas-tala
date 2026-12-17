@@ -12,7 +12,7 @@ const [first, ...rest] = site.orgName.split(' ');
 <a href="/" class="group flex min-w-0 items-center gap-3" aria-label={`${site.orgName}, ke beranda`}>
   <img src={site.logo} alt="" width="40" height="40" class="size-10 shrink-0 rounded-xl object-contain" />
   <span class="min-w-0 leading-tight">
-    <span class:list={['block text-base font-extrabold tracking-tight', variant === 'dark' ? 'text-brand-800' : 'text-white']}>{first}</span>
-    <span class:list={['block truncate text-[13px] font-medium', variant === 'dark' ? 'text-ink-500' : 'text-brand-100']}>{rest.join(' ')}</span>
+    <span class:list={['block font-display text-lg leading-none font-bold', variant === 'dark' ? 'text-brand-800' : 'text-white']}>{first}</span>
+    <span class:list={['mt-1 block truncate text-[13px] font-medium', variant === 'dark' ? 'text-ink-500' : 'text-brand-100']}>{rest.join(' ')}</span>
   </span>
 </a>

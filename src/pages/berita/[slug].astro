@@ -1,4 +1,5 @@
 ---
+import StarSeam from '@/components/StarSeam.astro';
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -27,7 +28,7 @@ const related = news.filter((entry) => entry.id !== item.id).slice(0, 3);
 
 <BaseLayout title={title} description={summary} image={image} type="article" publishedTime={date}>
   <article>
-    <header class="border-b border-brand-100 bg-brand-50">
+    <header class="bg-brand-50">
       <div class="container-page py-10 sm:py-14">
         <div class="mx-auto max-w-3xl">
           <Breadcrumb items={[{ label: 'Berita', href: '/berita' }, { label: title }]} />
@@ -38,10 +39,11 @@ const related = news.filter((entry) => entry.id !== item.id).slice(0, 3);
               {formatDate(date)}
             </time>
           </div>
-          <h1 class="mt-4 text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">{title}</h1>
+          <h1 class="mt-4 text-3xl leading-tight heading-display sm:text-4xl">{title}</h1>
           <p class="mt-4 text-base leading-7 text-ink-600 sm:text-lg sm:leading-8">{summary}</p>
         </div>
       </div>
+      <div class="pattern-sasirangan text-brand-200" aria-hidden="true"></div>
     </header>
 
     <div class="container-page section">
@@ -71,9 +73,10 @@ const related = news.filter((entry) => entry.id !== item.id).slice(0, 3);
 
   {
     related.length > 0 && (
-      <section class="section border-t border-brand-100 bg-brand-50/60" aria-labelledby="berita-lainnya">
+      <section class="section relative border-t border-brand-100 bg-brand-50/60" aria-labelledby="berita-lainnya">
+        <StarSeam />
         <div class="container-page">
-          <h2 id="berita-lainnya" class="text-2xl font-extrabold tracking-tight">
+          <h2 id="berita-lainnya" class="text-2xl heading-display">
             Berita lainnya
           </h2>
           <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

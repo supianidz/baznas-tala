@@ -1,4 +1,5 @@
 ---
+import StarSeam from '@/components/StarSeam.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import DonationCta from '@/components/DonationCta.astro';
 import Icon from '@/components/Icon.astro';
@@ -19,7 +20,7 @@ import { profile, site } from '@/lib/site';
     <div class="container-page grid gap-10 lg:grid-cols-12">
       <div class="lg:col-span-4">
         <p class="eyebrow mb-3">Tentang kami</p>
-        <h2 id="tentang" class="text-2xl leading-tight font-extrabold tracking-tight sm:text-3xl">Lembaga resmi pengelola zakat</h2>
+        <h2 id="tentang" class="text-2xl leading-tight heading-display sm:text-3xl">Lembaga resmi pengelola zakat</h2>
       </div>
       <div class="space-y-5 text-base leading-8 text-ink-700 lg:col-span-8">
         {profile.about.map((paragraph) => <p>{paragraph}</p>)}
@@ -27,7 +28,8 @@ import { profile, site } from '@/lib/site';
     </div>
   </section>
 
-  <section class="section border-y border-brand-100 bg-brand-50/60" aria-labelledby="visi-misi">
+  <section class="section relative border-y border-brand-100 bg-brand-50/60" aria-labelledby="visi-misi">
+    <StarSeam />
     <div class="container-page">
       <SectionHeading id="visi-misi" eyebrow="Arah lembaga" title="Visi dan misi" />
       <div class="mt-10 grid gap-6 lg:grid-cols-2">

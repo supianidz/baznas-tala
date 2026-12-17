@@ -1,9 +1,12 @@
 @import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/reem-kufi';
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
 @theme {
   --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Headings: Reem Kufi, a Latin face drawn from Kufic calligraphy */
+  --font-display: 'Reem Kufi Variable', 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
 
   /* BAZNAS green */
   --color-brand-50: #eff8f2;
@@ -79,7 +82,56 @@
   }
 
   .eyebrow {
-    @apply text-sm font-semibold tracking-wide text-brand-700 uppercase;
+    @apply inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-brand-700 uppercase;
+  }
+
+  /* Eight-point star in front of every eyebrow label */
+  .eyebrow::before {
+    @apply size-3 shrink-0 bg-brand-500;
+    content: '';
+    -webkit-mask: url('/patterns/bintang-tunggal.svg') center / contain no-repeat;
+    mask: url('/patterns/bintang-tunggal.svg') center / contain no-repeat;
+  }
+
+  /* Large headings use the display face */
+  .heading-display {
+    @apply font-display font-bold tracking-normal;
+  }
+
+  /* Eight-point star lattice; colour comes from currentColor */
+  .pattern-bintang {
+    background-color: currentColor;
+    -webkit-mask: url('/patterns/bintang.svg') 0 0 / 96px 96px repeat;
+    mask: url('/patterns/bintang.svg') 0 0 / 96px 96px repeat;
+  }
+
+  /* Single eight-point star; colour comes from currentColor */
+  .bintang {
+    background-color: currentColor;
+    -webkit-mask: url('/patterns/bintang-tunggal.svg') center / contain no-repeat;
+    mask: url('/patterns/bintang-tunggal.svg') center / contain no-repeat;
+  }
+
+  /* Sasirangan band: ombak (wave) over gigi haruan (teeth) */
+  .pattern-sasirangan {
+    @apply h-6;
+    background-color: currentColor;
+    -webkit-mask: url('/patterns/sasirangan.svg') 0 0 / 40px 24px repeat-x;
+    mask: url('/patterns/sasirangan.svg') 0 0 / 40px 24px repeat-x;
+  }
+
+  /* Keeps content inside a .bleed-right panel lined up with the page edge */
+  .bleed-right-pad {
+    @media (width >= 64rem) {
+      padding-right: calc(max(0px, (100vw - 72rem) / 2) + 2rem);
+    }
+  }
+
+  /* Lets the home hero panel run to the right edge of the window */
+  .bleed-right {
+    @media (width >= 64rem) {
+      margin-right: calc(-1 * (max(0px, (100vw - 72rem) / 2) + 2rem));
+    }
   }
 
   .btn {
@@ -96,6 +148,10 @@
 
   .btn-outline {
     @apply border border-brand-200 bg-white text-brand-700 hover:border-brand-300 hover:bg-brand-50;
+  }
+
+  .btn-light {
+    @apply bg-white text-brand-800 hover:bg-brand-50 active:bg-brand-100;
   }
 
   .btn-ghost-light {
@@ -120,7 +176,7 @@
 
   /* Long-form content written in the CMS */
   .prose-baznas {
-    @apply prose max-w-none prose-headings:font-bold prose-a:font-semibold prose-a:underline-offset-2 prose-img:rounded-2xl;
+    @apply prose max-w-none prose-headings:font-display prose-headings:font-bold prose-a:font-semibold prose-a:underline-offset-2 prose-img:rounded-2xl;
     --tw-prose-body: var(--color-ink-700);
     --tw-prose-headings: var(--color-ink-900);
     --tw-prose-lead: var(--color-ink-600);

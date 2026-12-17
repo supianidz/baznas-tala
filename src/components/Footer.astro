@@ -18,7 +18,8 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="bg-brand-900 text-brand-100">
-  <div class="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-12 lg:gap-8">
+  <div class="pattern-sasirangan mt-6 text-brand-700" aria-hidden="true"></div>
+  <div class="container-page grid grid-cols-2 gap-x-6 gap-y-10 pt-10 pb-14 lg:grid-cols-12 lg:gap-8">
     <div class="col-span-2 lg:col-span-4">
       <Logo variant="light" />
       <p class="mt-5 max-w-sm text-sm leading-6 text-brand-200">{site.description}</p>
@@ -69,19 +70,19 @@ const year = new Date().getFullYear();
       <h2 class="text-sm font-bold text-white">Kontak</h2>
       <ul class="mt-4 space-y-4 text-sm">
         <li class="flex gap-3">
-          <Icon name="MapPin" class="mt-0.5 size-[18px] text-gold-300" />
+          <Icon name="MapPin" class="mt-0.5 size-[18px] text-brand-300" />
           <span>{site.address}</span>
         </li>
         <li class="flex gap-3">
-          <BrandIcon name="whatsapp" class="mt-0.5 size-[18px] text-gold-300" />
+          <BrandIcon name="whatsapp" class="mt-0.5 size-[18px] text-brand-300" />
           <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" class="hover:text-white">{whatsappDisplay()}</a>
         </li>
         <li class="flex gap-3">
-          <Icon name="Mail" class="mt-0.5 size-[18px] text-gold-300" />
+          <Icon name="Mail" class="mt-0.5 size-[18px] text-brand-300" />
           {isEmail(site.email) ? <a href={`mailto:${site.email}`} class="break-all hover:text-white">{site.email}</a> : <span>{site.email}</span>}
         </li>
         <li class="flex gap-3">
-          <Icon name="Clock" class="mt-0.5 size-[18px] text-gold-300" />
+          <Icon name="Clock" class="mt-0.5 size-[18px] text-brand-300" />
           <span>{site.serviceHours}</span>
         </li>
       </ul>

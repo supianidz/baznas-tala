@@ -13,7 +13,8 @@ dan disiapkan untuk Cloudflare Pages tanpa server atau database.
 | ----------------- | ----------------------------------------------------------------------- |
 | Framework         | Astro 7 (output statis), TypeScript strict                              |
 | Styling           | Tailwind CSS 4 dan `@tailwindcss/typography`                            |
-| Font              | Plus Jakarta Sans (di-host sendiri lewat Fontsource)                    |
+| Font              | Plus Jakarta Sans untuk isi, Reem Kufi untuk judul (di-host sendiri lewat Fontsource) |
+| Ornamen           | Pola bintang delapan dan garis sasirangan, SVG di `public/patterns/`    |
 | Ikon              | Lucide (ISC) dan Simple Icons (CC0) untuk logo media sosial, dirender saat build |
 | Konten            | Astro Content Collections (`berita`, `program`) dalam Markdown          |
 | CMS               | Sveltia CMS 5 di `/admin`, backend GitHub                               |
@@ -171,4 +172,5 @@ Alternatif tanpa Git: `pnpm build && npx wrangler pages deploy dist` (membutuhka
 
 - Ikon [Lucide](https://lucide.dev) berlisensi ISC.
 - Logo media sosial dari [Simple Icons](https://simpleicons.org) berlisensi CC0.
-- Font Plus Jakarta Sans berlisensi SIL Open Font License 1.1.
+- Font Plus Jakarta Sans dan Reem Kufi berlisensi SIL Open Font License 1.1.
+- Pola bintang delapan dan garis sasirangan digambar khusus untuk website ini.
