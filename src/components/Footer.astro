@@ -18,8 +18,8 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="bg-brand-900 text-brand-100">
-  <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-    <div class="lg:col-span-4">
+  <div class="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-12 lg:gap-8">
+    <div class="col-span-2 lg:col-span-4">
       <Logo variant="light" />
       <p class="mt-5 max-w-sm text-sm leading-6 text-brand-200">{site.description}</p>
       {
@@ -65,7 +65,7 @@ const year = new Date().getFullYear();
       </ul>
     </div>
 
-    <div class="lg:col-span-4">
+    <div class="col-span-2 lg:col-span-4">
       <h2 class="text-sm font-bold text-white">Kontak</h2>
       <ul class="mt-4 space-y-4 text-sm">
         <li class="flex gap-3">
@@ -89,7 +89,7 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="border-t border-white/10">
-    <div class="container-page flex flex-col gap-2 py-6 pr-20 text-xs text-brand-200 sm:flex-row sm:items-center sm:justify-between sm:pr-24">
+    <div class="container-page flex flex-col gap-2 py-6 pr-20 text-xs text-brand-200 sm:flex-row sm:items-center sm:justify-between sm:pr-24 xl:pr-8">
       <p>&copy; {year} {site.orgName}. Hak cipta dilindungi.</p>
       <p>Zakat, infak, dan sedekah untuk kemaslahatan umat.</p>
     </div>
