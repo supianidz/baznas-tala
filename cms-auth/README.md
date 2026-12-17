@@ -63,11 +63,11 @@ npx wrangler secret put GITHUB_CLIENT_SECRET   # tempel Client Secret saat dimin
 `ALLOWED_DOMAINS` sudah diatur di `wrangler.toml`:
 
 ```
-baznastanahlaut.or.id, *.baznastanahlaut.or.id, baznas-tala.pages.dev, *.baznas-tala.pages.dev
+baznastanahlaut.or.id, *.baznastanahlaut.or.id, baznas-tala.pages.dev, *.baznas-tala.pages.dev, baznas.octopy.dev
 ```
 
-Artinya login hanya bisa dipakai dari domain resmi dan dari Cloudflare Pages project `baznas-tala`
-(termasuk preview cabang). Bila nama project Pages berbeda, ubah nilai itu lalu jalankan `npx wrangler deploy`
+Artinya login hanya bisa dipakai dari domain resmi, dari Cloudflare Pages project `baznas-tala`
+(termasuk preview cabang), dan dari `baznas.octopy.dev`. Bila nama project Pages berbeda, ubah nilai itu lalu jalankan `npx wrangler deploy`
 lagi. Ubah nilai ini lewat `wrangler.toml`, bukan dashboard, karena setiap deploy menimpa pengaturan di dashboard.
 
 ## 4. Sambungkan CMS ke worker

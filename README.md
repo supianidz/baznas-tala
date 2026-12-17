@@ -55,9 +55,10 @@ nomor WhatsApp tidak diawali 62). Ini disengaja agar konten rusak tidak ikut ter
 │   ├── data/
 │   │   ├── site.json         # Identitas lembaga dan kontak
 │   │   ├── donation.json     # Rekening donasi dan QRIS
-│   │   └── profile.json      # Tentang, visi, misi, pengurus
+│   │   ├── profile.json      # Tentang, visi, misi, pengurus
+│   │   └── zakat.json        # Tarif, nisab, dan harga emas untuk kalkulator zakat
 │   ├── layouts/BaseLayout.astro    # Kerangka halaman, metadata SEO, Open Graph
-│   ├── lib/                  # Validasi pengaturan, helper konten, daftar kategori
+│   ├── lib/                  # Validasi pengaturan, helper konten, kategori, hitungan zakat
 │   ├── pages/                # Rute halaman (lihat tabel di bawah)
 │   ├── styles/global.css     # Tema warna, tipografi, komponen dasar
 │   └── content.config.ts     # Skema dan validasi berita serta program
@@ -79,6 +80,7 @@ nomor WhatsApp tidak diawali 62). Ini disengaja agar konten rusak tidak ikut ter
 | `/berita`, `/berita/halaman/{n}`  | Daftar berita, 9 per halaman                               |
 | `/berita/{slug}`                  | Detail berita                                              |
 | `/donasi`                         | Rekening, QRIS, tombol salin, konfirmasi via WhatsApp      |
+| `/kalkulator-zakat`               | Perkiraan zakat penghasilan, maal, dan emas (bisa dimatikan di CMS) |
 | `/kontak`                         | Alamat, WhatsApp, telepon, email, jam layanan, media sosial |
 | `/admin`                          | Sveltia CMS (tidak diindeks mesin pencari)                 |
 | `/sitemap-index.xml`, `/robots.txt` | Dibuat otomatis saat build                               |
@@ -99,6 +101,7 @@ Bila diedit langsung di kode:
 | Logo                                  | Unggah ke `public/uploads/`, lalu ubah `logo` di `site.json` |
 | Rekening dan QRIS                     | `src/data/donation.json` dan gambar di `public/uploads/` |
 | Tentang, visi, misi, pengurus         | `src/data/profile.json`                                  |
+| Tarif, nisab, harga emas kalkulator   | `src/data/zakat.json` (`sample: true` selama angka masih contoh) |
 | Berita dan program contoh             | Hapus file di `src/content/berita/` dan `src/content/program/` |
 | Banner "Versi pratinjau"              | `previewBanner: false` di `site.json`                    |
 | Favicon dan gambar berbagi            | `public/favicon.svg` dan `public/og-default.png` (1200 x 630 px) |
@@ -120,7 +123,7 @@ Langkah lengkapnya ada di [`cms-auth/README.md`](cms-auth/README.md):
 1. Deploy worker `baznas-cms-auth` ke akun Cloudflare dengan `cms-auth/wrangler.toml`.
 2. Buat GitHub OAuth App dengan callback `<URL worker>/callback`.
 3. Simpan `GITHUB_CLIENT_ID` dan `GITHUB_CLIENT_SECRET` sebagai secret worker lewat `wrangler secret put`.
-   `ALLOWED_DOMAINS` sudah diisi di `wrangler.toml` untuk domain resmi dan `baznas-tala.pages.dev`.
+   `ALLOWED_DOMAINS` sudah diisi di `wrangler.toml` untuk domain resmi, `baznas-tala.pages.dev`, dan `baznas.octopy.dev`.
 4. Ganti `ganti-subdomain` pada `base_url` di `public/admin/config.yml` dengan alamat worker.
 5. Undang satu akun GitHub BAZNAS (email resmi lembaga) sebagai collaborator di repo ini saja.
 

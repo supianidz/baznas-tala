@@ -1,12 +1,15 @@
 ---
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
+import { zakat } from '@/lib/site';
+import { ZAKAT_PATH } from '@/lib/zakat';
 
 const NAV = [
   { href: '/', label: 'Beranda' },
   { href: '/profil', label: 'Profil' },
   { href: '/program', label: 'Program' },
   { href: '/berita', label: 'Berita' },
+  ...(zakat.enabled ? [{ href: ZAKAT_PATH, label: 'Hitung Zakat' }] : []),
   { href: '/kontak', label: 'Kontak' },
 ];
 

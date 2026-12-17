@@ -1,6 +1,6 @@
 # Panduan Admin Website BAZNAS Kabupaten Tanah Laut
 
-Panduan ini untuk admin BAZNAS yang mengelola berita, program, rekening, QRIS, dan data lembaga.
+Panduan ini untuk admin BAZNAS yang mengelola berita, program, rekening, QRIS, data lembaga, dan kalkulator zakat.
 Semua perubahan dilakukan di halaman admin, tanpa perlu mengubah kode.
 
 Halaman admin: **https://baznastanahlaut.or.id/admin**
@@ -149,3 +149,19 @@ Website awal berisi beberapa berita dan program bertanda **Contoh**. Hapus semua
 
 Sebaiknya terbitkan dulu minimal satu program dan satu berita resmi sebelum menghapus semua contoh,
 agar beranda tidak kosong.
+
+## 9. Mengatur kalkulator zakat
+
+Halaman **/kalkulator-zakat** membantu pengunjung menghitung perkiraan zakat penghasilan, zakat maal, dan
+zakat emas. Hasilnya selalu ditandai sebagai perkiraan.
+
+1. Pilih menu **Pengaturan website**, lalu **Kalkulator zakat**.
+2. Isi **Tarif zakat (persen)** dan **Nisab dalam gram emas** sesuai ketetapan BAZNAS.
+   Bila salah satu dikosongkan, kalkulator memberi tahu pengunjung bahwa angkanya belum diisi.
+3. Isi **Harga emas per gram (Rp)** dan **Tanggal harga emas**, lalu perbarui secara berkala.
+   Bila dikosongkan, pengunjung diminta mengisi harga emas sendiri.
+4. Setelah semua angka dicek, matikan **Angka masih contoh** agar pemberitahuan kuning di halaman hilang.
+5. Tekan **Save**.
+
+Untuk menyembunyikan kalkulator, matikan **Tampilkan kalkulator zakat**, lalu tekan **Save**.
+Halaman kalkulator dan tautannya di menu, footer, dan halaman donasi ikut hilang.

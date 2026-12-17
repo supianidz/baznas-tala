@@ -205,7 +205,7 @@ collections:
 
   - name: pengaturan
     label: Pengaturan website
-    description: Identitas lembaga, kontak, rekening donasi, QRIS, dan profil.
+    description: Identitas lembaga, kontak, rekening donasi, QRIS, profil, dan kalkulator zakat.
     editor:
       preview: false
     files:
@@ -314,3 +314,45 @@ collections:
                 label: Foto
                 widget: image
                 hint: Foto persegi (1:1), wajah terlihat jelas.
+
+      - name: kalkulator-zakat
+        label: Kalkulator zakat
+        file: src/data/zakat.json
+        fields:
+          - name: enabled
+            label: Tampilkan kalkulator zakat
+            widget: boolean
+            hint: Matikan untuk menyembunyikan halaman kalkulator dan tautannya di menu.
+          - name: sample
+            label: Angka masih contoh
+            widget: boolean
+            hint: Selama nyala, halaman kalkulator memberi tahu pengunjung bahwa angka nisab dan tarif belum ditetapkan BAZNAS. Matikan setelah angka di bawah dicek BAZNAS.
+          - name: rate
+            label: Tarif zakat (persen)
+            widget: number
+            value_type: float
+            min: 0
+            max: 100
+            step: 0.1
+            required: false
+            hint: Persentase zakat dari harta. Isi sesuai ketetapan BAZNAS. Kosongkan jika belum ada, kalkulator tidak akan menghitung.
+          - name: nisabGoldGrams
+            label: Nisab dalam gram emas
+            widget: number
+            value_type: float
+            min: 0
+            step: 0.1
+            required: false
+            hint: Nisab zakat setara berapa gram emas per tahun, sesuai ketetapan BAZNAS.
+          - name: goldPrice
+            label: Harga emas per gram (Rp)
+            widget: number
+            value_type: int
+            min: 0
+            required: false
+            hint: Harga acuan untuk menghitung nisab. Perbarui secara berkala. Kosongkan jika pengunjung diminta mengisi sendiri.
+          - name: goldPriceDate
+            label: Tanggal harga emas
+            widget: string
+            required: false
+            hint: 'Contoh: 1 Januari 2027. Tampil di samping harga emas.'

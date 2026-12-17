@@ -4,7 +4,8 @@ import BrandIcon from '@/components/BrandIcon.astro';
 import Icon from '@/components/Icon.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import { DONATION_TYPES } from '@/lib/categories';
-import { donation, site } from '@/lib/site';
+import { donation, site, zakat } from '@/lib/site';
+import { ZAKAT_PATH } from '@/lib/zakat';
 
 const steps = [
   { icon: 'Landmark', title: 'Pilih rekening atau QRIS', text: 'Gunakan rekening resmi atau pindai QRIS BAZNAS di halaman ini.' },
@@ -45,6 +46,23 @@ const steps = [
           ))
         }
       </ol>
+      {
+        zakat.enabled && (
+          <a
+            href={ZAKAT_PATH}
+            class="group mt-4 flex items-center gap-4 rounded-2xl border border-brand-100 bg-brand-50 px-5 py-4 transition-colors hover:border-brand-200 hover:bg-brand-100/60"
+          >
+            <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-brand-700">
+              <Icon name="Calculator" />
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold text-ink-900">Belum tahu berapa zakat Anda?</span>
+              <span class="mt-0.5 block text-sm leading-6 text-ink-600">Hitung perkiraannya dengan kalkulator zakat.</span>
+            </span>
+            <Icon name="ArrowRight" class="size-5 text-brand-700 transition-transform group-hover:translate-x-0.5" />
+          </a>
+        )
+      }
     </div>
   </section>
 

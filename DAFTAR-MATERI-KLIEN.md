@@ -69,9 +69,21 @@ Empat berita contoh yang ada sekarang harus dihapus atau diganti.
 - [ ] Akses pengelolaan DNS domain `baznastanahlaut.or.id` (atau kontak pengelola domain)
 - [ ] Persetujuan untuk memasang layanan login CMS (Sveltia CMS Authenticator di Cloudflare Workers)
 
-## 8. Persetujuan sebelum peluncuran
+## 8. Kalkulator zakat
+
+Halaman `/kalkulator-zakat` adalah tambahan dari pengembang. Tarif dan nisab yang terpasang sekarang
+hanya contoh, dan setiap hasil ditandai sebagai perkiraan. Mohon BAZNAS memastikan:
+
+- [ ] Persetujuan menampilkan kalkulator zakat di website (bila belum setuju, kalkulator bisa disembunyikan)
+- [ ] Jenis zakat yang ditampilkan: zakat penghasilan, zakat maal, dan zakat emas
+- [ ] Tarif zakat (persen) untuk setiap jenis zakat tersebut
+- [ ] Nisab dalam gram emas, dan cara menghitung nisab per bulan untuk zakat penghasilan
+- [ ] Harga emas acuan per gram, serta siapa yang memperbaruinya dan seberapa sering
+
+## 9. Persetujuan sebelum peluncuran
 
 - [ ] Pemeriksaan seluruh halaman oleh pihak BAZNAS
 - [ ] Uji transfer kecil ke setiap rekening dan uji pindai QRIS
 - [ ] Uji tombol WhatsApp ke nomor admin
 - [ ] Banner "Versi pratinjau" dimatikan setelah semua data resmi terisi
+- [ ] Pilihan "Angka masih contoh" pada kalkulator zakat dimatikan setelah tarif dan nisab dicek BAZNAS

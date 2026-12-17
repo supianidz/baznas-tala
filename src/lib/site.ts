@@ -2,6 +2,7 @@ import { z } from 'astro/zod';
 import siteJson from '@/data/site.json';
 import donationJson from '@/data/donation.json';
 import profileJson from '@/data/profile.json';
+import zakatJson from '@/data/zakat.json';
 
 /**
  * Website settings are edited through the CMS (collection "Pengaturan website").
@@ -65,6 +66,24 @@ const profileSchema = z.object({
   ),
 });
 
+// Empty number fields in the CMS may be saved as null or "", both mean "not set".
+const optionalNumber = z.preprocess(
+  (value) => (value === '' || value === null ? undefined : value),
+  z.number().positive().optional(),
+);
+
+const zakatSchema = z.object({
+  enabled: z.boolean(),
+  sample: z.boolean(),
+  rate: z.preprocess(
+    (value) => (value === '' || value === null ? undefined : value),
+    z.number().positive().max(100).optional(),
+  ),
+  nisabGoldGrams: optionalNumber,
+  goldPrice: optionalNumber,
+  goldPriceDate: z.string().optional().default(''),
+});
+
 function parse<T extends z.ZodType>(schema: T, data: unknown, file: string): z.infer<T> {
   const result = schema.safeParse(data);
   if (!result.success) {
@@ -76,6 +95,7 @@ function parse<T extends z.ZodType>(schema: T, data: unknown, file: string): z.i
 export const site = parse(siteSchema, siteJson, 'src/data/site.json');
 export const donation = parse(donationSchema, donationJson, 'src/data/donation.json');
 export const profile = parse(profileSchema, profileJson, 'src/data/profile.json');
+export const zakat = parse(zakatSchema, zakatJson, 'src/data/zakat.json');
 
 /** Text written as "[...]" is a placeholder that still has to be replaced. */
 export function isPlaceholder(value: string): boolean {

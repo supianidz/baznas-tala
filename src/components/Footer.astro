@@ -3,7 +3,8 @@ import BrandIcon from './BrandIcon.astro';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { PROGRAM_CATEGORIES } from '@/lib/categories';
-import { isEmail, site, socialLinks, whatsappDisplay, whatsappLink } from '@/lib/site';
+import { isEmail, site, socialLinks, whatsappDisplay, whatsappLink, zakat } from '@/lib/site';
+import { ZAKAT_PATH } from '@/lib/zakat';
 
 const links = [
   { href: '/', label: 'Beranda' },
@@ -11,6 +12,7 @@ const links = [
   { href: '/program', label: 'Program' },
   { href: '/berita', label: 'Berita dan Kegiatan' },
   { href: '/donasi', label: 'Donasi' },
+  ...(zakat.enabled ? [{ href: ZAKAT_PATH, label: 'Kalkulator Zakat' }] : []),
   { href: '/kontak', label: 'Kontak' },
 ];
 const socials = socialLinks();
