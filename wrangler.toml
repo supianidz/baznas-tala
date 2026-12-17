@@ -1,0 +1,6 @@
+# Cloudflare Pages configuration.
+# Used by `wrangler pages deploy` and read by Cloudflare Pages when the project is
+# connected to the Git repository. The build itself runs `pnpm build`.
+name = "baznas-tala"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "./dist"

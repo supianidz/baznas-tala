@@ -1,0 +1,19 @@
+{
+  "accounts": [
+    {
+      "bank": "[Nama Bank]",
+      "number": "0000000000",
+      "holder": "[Nama pemilik rekening resmi]",
+      "purpose": "Zakat"
+    },
+    {
+      "bank": "[Nama Bank]",
+      "number": "0000000000",
+      "holder": "[Nama pemilik rekening resmi]",
+      "purpose": "Infak dan Sedekah"
+    }
+  ],
+  "qrisImage": "/uploads/placeholder/qris.svg",
+  "qrisCaption": "[Nama merchant QRIS resmi]",
+  "note": "Pastikan nama pemilik rekening dan nama merchant QRIS sesuai dengan yang tertera di halaman ini sebelum melakukan transfer."
+}

@@ -1,0 +1,30 @@
+---
+/** Brand logos from Simple Icons (CC0). */
+import { siFacebook, siInstagram, siTiktok, siWhatsapp, siX, siYoutube } from 'simple-icons';
+
+const ICONS = {
+  facebook: siFacebook,
+  instagram: siInstagram,
+  tiktok: siTiktok,
+  whatsapp: siWhatsapp,
+  x: siX,
+  youtube: siYoutube,
+} as const;
+
+interface Props {
+  name: keyof typeof ICONS;
+  class?: string;
+}
+
+const { name, class: className = 'size-5' } = Astro.props;
+const icon = ICONS[name];
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="currentColor"
+  class:list={['shrink-0', className]}
+  aria-hidden="true"
+  focusable="false"><path d={icon.path} /></svg
+>

@@ -1,0 +1,111 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+
+const NAV = [
+  { href: '/', label: 'Beranda' },
+  { href: '/profil', label: 'Profil' },
+  { href: '/program', label: 'Program' },
+  { href: '/berita', label: 'Berita' },
+  { href: '/kontak', label: 'Kontak' },
+];
+
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
+---
+
+<header class="sticky top-0 z-40 border-b border-ink-100 bg-white/95 backdrop-blur supports-backdrop-filter:bg-white/85">
+  <div class="container-page flex h-18 items-center justify-between gap-4">
+    <Logo />
+
+    <nav aria-label="Menu utama" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          NAV.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class:list={[
+                  'inline-flex h-10 items-center rounded-lg px-4 text-sm font-semibold transition-colors',
+                  isActive(item.href) ? 'bg-brand-50 text-brand-700' : 'text-ink-600 hover:bg-ink-50 hover:text-ink-900',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="/donasi" class="btn btn-primary hidden sm:inline-flex" aria-current={isActive('/donasi') ? 'page' : undefined}>
+        <Icon name="HandHeart" />
+        Donasi
+      </a>
+      <button
+        type="button"
+        class="inline-flex size-11 items-center justify-center rounded-xl border border-ink-200 text-ink-800 hover:bg-ink-50 lg:hidden"
+        aria-controls="menu-seluler"
+        aria-expanded="false"
+        data-menu-toggle
+      >
+        <span class="sr-only">Buka menu</span>
+        <Icon name="Menu" class="size-5" />
+      </button>
+    </div>
+  </div>
+
+  <nav id="menu-seluler" aria-label="Menu seluler" class="hidden border-t border-ink-100 bg-white lg:hidden" data-menu>
+    <ul class="container-page flex flex-col gap-1 py-3">
+      {
+        NAV.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class:list={[
+                'flex h-12 items-center rounded-xl px-4 text-base font-semibold',
+                isActive(item.href) ? 'bg-brand-50 text-brand-700' : 'text-ink-700 hover:bg-ink-50',
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="pt-2 sm:hidden">
+        <a href="/donasi" class="btn btn-primary w-full">
+          <Icon name="HandHeart" />
+          Donasi Sekarang
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+  if (toggle && menu) {
+    const label = toggle.querySelector('.sr-only');
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('hidden', !open);
+      if (label) label.textContent = open ? 'Tutup menu' : 'Buka menu';
+    };
+
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 64rem)').addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>

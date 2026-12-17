@@ -1,0 +1,139 @@
+@import '@fontsource-variable/plus-jakarta-sans';
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* BAZNAS green */
+  --color-brand-50: #eff8f2;
+  --color-brand-100: #d9efe1;
+  --color-brand-200: #b4dec4;
+  --color-brand-300: #84c6a0;
+  --color-brand-400: #4fa878;
+  --color-brand-500: #258c5a;
+  --color-brand-600: #17794a;
+  --color-brand-700: #11613b;
+  --color-brand-800: #0f4d31;
+  --color-brand-900: #0d3f29;
+  --color-brand-950: #062317;
+
+  /* Gold accent, used sparingly */
+  --color-gold-50: #fef9e8;
+  --color-gold-100: #fdf0c4;
+  --color-gold-200: #fae08b;
+  --color-gold-300: #f5cd57;
+  --color-gold-400: #f0c74b;
+  --color-gold-500: #dca416;
+  --color-gold-600: #b9800f;
+  --color-gold-700: #925c10;
+
+  /* Neutral text with a hint of green */
+  --color-ink-50: #f6f8f7;
+  --color-ink-100: #eaefec;
+  --color-ink-200: #d6ddd9;
+  --color-ink-300: #b5c0ba;
+  --color-ink-400: #8a9a91;
+  --color-ink-500: #5f6f66;
+  --color-ink-600: #4a5a51;
+  --color-ink-700: #3a4740;
+  --color-ink-800: #26302b;
+  --color-ink-900: #16201b;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink-700 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink-900;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-900;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-16 sm:py-20;
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold tracking-wide text-brand-700 uppercase;
+  }
+
+  .btn {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold whitespace-nowrap transition-colors duration-150 select-none;
+  }
+
+  .btn-primary {
+    @apply bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800;
+  }
+
+  .btn-gold {
+    @apply bg-gold-400 text-brand-950 hover:bg-gold-300 active:bg-gold-500;
+  }
+
+  .btn-outline {
+    @apply border border-brand-200 bg-white text-brand-700 hover:border-brand-300 hover:bg-brand-50;
+  }
+
+  .btn-ghost-light {
+    @apply border border-white/30 text-white hover:bg-white/10;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink-100 bg-white;
+  }
+
+  .badge {
+    @apply inline-flex h-7 items-center rounded-full bg-brand-50 px-3 text-xs font-semibold text-brand-700;
+  }
+
+  .field-label {
+    @apply mb-2 block text-sm font-semibold text-ink-800;
+  }
+
+  .field-input {
+    @apply block h-11 w-full rounded-xl border border-ink-200 bg-white px-4 text-base text-ink-900 placeholder:text-ink-400 hover:border-ink-300 focus:border-brand-500 focus:outline-none focus-visible:outline-none focus:ring-3 focus:ring-brand-100 sm:text-sm;
+  }
+
+  /* Long-form content written in the CMS */
+  .prose-baznas {
+    @apply prose max-w-none prose-headings:font-bold prose-a:font-semibold prose-a:underline-offset-2 prose-img:rounded-2xl;
+    --tw-prose-body: var(--color-ink-700);
+    --tw-prose-headings: var(--color-ink-900);
+    --tw-prose-lead: var(--color-ink-600);
+    --tw-prose-links: var(--color-brand-700);
+    --tw-prose-bold: var(--color-ink-900);
+    --tw-prose-counters: var(--color-brand-600);
+    --tw-prose-bullets: var(--color-brand-500);
+    --tw-prose-hr: var(--color-ink-100);
+    --tw-prose-quotes: var(--color-ink-800);
+    --tw-prose-quote-borders: var(--color-brand-200);
+    --tw-prose-captions: var(--color-ink-500);
+    --tw-prose-code: var(--color-ink-900);
+    --tw-prose-th-borders: var(--color-ink-200);
+    --tw-prose-td-borders: var(--color-ink-100);
+  }
+}

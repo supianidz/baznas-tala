@@ -1,0 +1,19 @@
+{
+  "about": [
+    "BAZNAS Kabupaten Tanah Laut adalah lembaga pengelola zakat di tingkat kabupaten yang bekerja berdasarkan Undang-Undang Nomor 23 Tahun 2011 tentang Pengelolaan Zakat. BAZNAS menghimpun zakat, infak, dan sedekah, lalu menyalurkan dan mendayagunakannya bagi mustahik.",
+    "[Sejarah singkat, dasar pembentukan, dan peran BAZNAS Kabupaten Tanah Laut. Ganti paragraf ini dengan teks resmi dari BAZNAS Kabupaten Tanah Laut.]"
+  ],
+  "vision": "[Visi resmi BAZNAS Kabupaten Tanah Laut]",
+  "missions": [
+    "[Misi resmi pertama]",
+    "[Misi resmi kedua]",
+    "[Misi resmi ketiga]"
+  ],
+  "leaders": [
+    { "name": "[Nama Ketua]", "position": "Ketua", "photo": "/uploads/placeholder/pengurus.svg" },
+    { "name": "[Nama Wakil Ketua I]", "position": "Wakil Ketua I", "photo": "/uploads/placeholder/pengurus.svg" },
+    { "name": "[Nama Wakil Ketua II]", "position": "Wakil Ketua II", "photo": "/uploads/placeholder/pengurus.svg" },
+    { "name": "[Nama Wakil Ketua III]", "position": "Wakil Ketua III", "photo": "/uploads/placeholder/pengurus.svg" },
+    { "name": "[Nama Wakil Ketua IV]", "position": "Wakil Ketua IV", "photo": "/uploads/placeholder/pengurus.svg" }
+  ]
+}

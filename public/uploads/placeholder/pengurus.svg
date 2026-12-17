@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Foto pengurus belum tersedia">
+<rect width="400" height="400" fill="#eff8f2"/>
+<defs><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#d9efe1"/></pattern></defs><rect width="400" height="400" fill="url(#dots)"/>
+<circle cx="200" cy="184" r="96" fill="#ffffff" stroke="#b4dec4" stroke-width="2"/>
+<g transform="translate(140 124) scale(5)" fill="none" stroke="#17794a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g>
+<text x="200" y="336" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="600" fill="#5f6f66">Foto belum tersedia</text>
+</svg>

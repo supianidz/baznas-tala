@@ -1,0 +1,23 @@
+{
+  "orgName": "BAZNAS Kabupaten Tanah Laut",
+  "shortName": "BAZNAS Tanah Laut",
+  "tagline": "Badan Amil Zakat Nasional",
+  "description": "Website resmi BAZNAS Kabupaten Tanah Laut. Informasi program, berita kegiatan, dan cara menyalurkan zakat, infak, dan sedekah.",
+  "heroTitle": "Salurkan zakat, infak, dan sedekah dengan mudah dan amanah",
+  "heroDescription": "BAZNAS Kabupaten Tanah Laut mengelola zakat, infak, dan sedekah untuk membantu mustahik di bidang pendidikan, kesehatan, ekonomi, kemanusiaan, dan dakwah.",
+  "logo": "/uploads/placeholder/logo.svg",
+  "address": "[Alamat lengkap kantor BAZNAS Kabupaten Tanah Laut]",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=BAZNAS%20Kabupaten%20Tanah%20Laut",
+  "phone": "[Nomor telepon kantor]",
+  "whatsapp": "6280000000000",
+  "email": "[Email resmi]",
+  "serviceHours": "[Hari dan jam layanan kantor]",
+  "social": {
+    "facebook": "",
+    "instagram": "",
+    "youtube": "",
+    "tiktok": "",
+    "x": ""
+  },
+  "previewBanner": true
+}

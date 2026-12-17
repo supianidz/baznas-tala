@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Berita Pengumuman">
+<rect width="1200" height="675" fill="#eff8f2"/>
+<defs><pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#d9efe1"/></pattern></defs><rect width="1200" height="675" fill="url(#dots)"/>
+<rect x="512" y="213.5" width="176" height="176" rx="40" fill="#ffffff" stroke="#b4dec4" stroke-width="2"/>
+<g transform="translate(552 253.5) scale(4)" fill="none" stroke="#17794a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></g>
+<text x="600" y="453.5" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="30" font-weight="600" fill="#0f4d31">Berita Pengumuman</text>
+<text x="600" y="493.5" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="22" fill="#5f6f66">Gambar contoh, ganti dengan foto resmi</text>
+</svg>

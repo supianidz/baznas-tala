@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Program Dakwah">
+<rect width="1200" height="675" fill="#eff8f2"/>
+<defs><pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#d9efe1"/></pattern></defs><rect width="1200" height="675" fill="url(#dots)"/>
+<rect x="512" y="213.5" width="176" height="176" rx="40" fill="#ffffff" stroke="#b4dec4" stroke-width="2"/>
+<g transform="translate(552 253.5) scale(4)" fill="none" stroke="#17794a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></g>
+<text x="600" y="453.5" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="30" font-weight="600" fill="#0f4d31">Program Dakwah</text>
+<text x="600" y="493.5" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="22" fill="#5f6f66">Gambar contoh, ganti dengan foto resmi</text>
+</svg>

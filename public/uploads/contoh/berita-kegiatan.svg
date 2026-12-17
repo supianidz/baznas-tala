@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Berita Kegiatan">
+<rect width="1200" height="675" fill="#eff8f2"/>
+<defs><pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#d9efe1"/></pattern></defs><rect width="1200" height="675" fill="url(#dots)"/>
+<rect x="512" y="213.5" width="176" height="176" rx="40" fill="#ffffff" stroke="#b4dec4" stroke-width="2"/>
+<g transform="translate(552 253.5) scale(4)" fill="none" stroke="#17794a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></g>
+<text x="600" y="453.5" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="30" font-weight="600" fill="#0f4d31">Berita Kegiatan</text>
+<text x="600" y="493.5" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="22" fill="#5f6f66">Gambar contoh, ganti dengan foto resmi</text>
+</svg>
