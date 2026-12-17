@@ -21,7 +21,9 @@ interface Props {
 const { title, description = site.description, image, type = 'website', publishedTime, noindex = false } = Astro.props;
 
 const fullTitle = title ? `${title} | ${site.orgName}` : `${site.orgName} | Zakat, Infak, dan Sedekah`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// With `build.format: 'file'` the build sees `/profil.html`; public URLs have no extension.
+const cleanPath = Astro.url.pathname.replace(/(?:\/index)?\.html$/, '') || '/';
+const canonical = new URL(cleanPath, Astro.site);
 const shareImage = new URL(image && !image.endsWith('.svg') ? image : '/og-default.png', Astro.site);
 
 const organization = {
@@ -62,7 +64,7 @@ const organization = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={shareImage} />
 
-    {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(organization)} />}
+    {cleanPath === '/' && <script type="application/ld+json" set:html={JSON.stringify(organization)} />}
   </head>
   <body class="flex min-h-dvh flex-col">
     <a

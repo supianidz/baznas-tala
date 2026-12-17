@@ -10,7 +10,7 @@ const NAV = [
   { href: '/kontak', label: 'Kontak' },
 ];
 
-const path = Astro.url.pathname.replace(/\.html$/, '');
+const path = Astro.url.pathname.replace(/(?:\/index)?\.html$/, '') || '/';
 const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
 ---
 
