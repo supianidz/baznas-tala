@@ -112,24 +112,24 @@ Untuk mencari sisa placeholder: `grep -rn "\[" src/data` dan `grep -rln "sample:
 ## Menyiapkan login CMS
 
 CMS menyimpan perubahan sebagai commit ke repo GitHub `supianidz/baznas-tala` (cabang `main`).
-Setiap admin membutuhkan akun GitHub dengan akses tulis ke repo itu (tambahkan sebagai collaborator).
+Admin masuk dengan tombol **Sign In with GitHub**, yang memakai
+[Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) sebagai Cloudflare Worker.
 
-**Cara sementara, tanpa server tambahan.** Admin masuk dengan Personal Access Token:
+Langkah lengkapnya ada di [`cms-auth/README.md`](cms-auth/README.md):
 
-1. Buat token di GitHub: Settings > Developer settings > Fine-grained tokens.
-2. Pilih hanya repo `supianidz/baznas-tala`, izin **Contents: Read and write**.
-3. Di `/admin`, pilih **Sign In Using Access Token** lalu tempel tokennya.
+1. Deploy worker `baznas-cms-auth` ke akun Cloudflare dengan `cms-auth/wrangler.toml`.
+2. Buat GitHub OAuth App dengan callback `<URL worker>/callback`.
+3. Simpan `GITHUB_CLIENT_ID` dan `GITHUB_CLIENT_SECRET` sebagai secret worker lewat `wrangler secret put`.
+   `ALLOWED_DOMAINS` sudah diisi di `wrangler.toml` untuk domain resmi dan `baznas-tala.pages.dev`.
+4. Ganti `ganti-subdomain` pada `base_url` di `public/admin/config.yml` dengan alamat worker.
+5. Undang satu akun GitHub BAZNAS (email resmi lembaga) sebagai collaborator di repo ini saja.
 
-**Cara yang disarankan untuk produksi.** Tombol **Sign In with GitHub** memakai
-[Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth), sebuah Cloudflare Worker gratis:
+Client Secret hanya disimpan di worker Cloudflare, tidak pernah di repo ini, sehingga project tidak
+membutuhkan file `.env`. Jangan menempelnya di chat atau email.
 
-1. Deploy worker dari repo tersebut ke akun Cloudflare BAZNAS.
-2. Buat GitHub OAuth App dengan callback URL `https://<nama-worker>.<akun>.workers.dev/callback`.
-3. Isi variabel worker `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, dan `ALLOWED_DOMAINS=baznastanahlaut.or.id`.
-4. Buka komentar `base_url` di `public/admin/config.yml` dan isi dengan URL worker.
-
-Kredensial tersebut disimpan di pengaturan worker Cloudflare, bukan di repo ini, sehingga project tidak
-membutuhkan file `.env`.
+Sebelum worker siap, pengelola teknis tetap bisa masuk dengan **Sign In Using Access Token**: buat
+fine-grained token di GitHub (Settings > Developer settings > Fine-grained tokens) yang hanya mengakses
+repo `supianidz/baznas-tala` dengan izin **Contents: Read and write**.
 
 ## Deploy ke Cloudflare Pages
 

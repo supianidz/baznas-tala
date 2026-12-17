@@ -6,10 +6,11 @@ backend:
   name: github
   repo: supianidz/baznas-tala
   branch: main
-  # GitHub sign-in through Sveltia CMS Authenticator (a free Cloudflare Worker).
-  # Deploy https://github.com/sveltia/sveltia-cms-auth, then uncomment and set its URL.
-  # Until then, admins can sign in with a GitHub personal access token.
-  # base_url: https://sveltia-cms-auth.GANTI-NAMA-AKUN.workers.dev
+  # GitHub sign-in through Sveltia CMS Authenticator, a Cloudflare Worker.
+  # GANTI: replace "ganti-subdomain" with the real workers.dev subdomain once the
+  # worker is deployed (see cms-auth/README.md). Until then "Sign In with GitHub"
+  # does not work, and only "Sign In Using Access Token" does.
+  base_url: https://baznas-cms-auth.ganti-subdomain.workers.dev
   commit_messages:
     create: 'content: add {{collection}} "{{slug}}"'
     update: 'content: update {{collection}} "{{slug}}"'

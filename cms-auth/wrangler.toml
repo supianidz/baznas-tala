@@ -1,0 +1,20 @@
+# Wrangler config for the BAZNAS Tanah Laut deployment of Sveltia CMS Authenticator.
+#
+# This file is not deployed from this repo. Copy it into a clone of
+# https://github.com/sveltia/sveltia-cms-auth (replacing that project's wrangler.toml)
+# and run `npx wrangler deploy` there. Step by step guide: cms-auth/README.md.
+#
+# Secrets are never stored here. Set them with:
+#   npx wrangler secret put GITHUB_CLIENT_ID
+#   npx wrangler secret put GITHUB_CLIENT_SECRET
+
+name = "baznas-cms-auth"
+main = "src/index.js"
+compatibility_date = "2023-03-24"
+workers_dev = true
+
+[vars]
+# Sites allowed to use this login: the production domain and the Cloudflare Pages
+# project (production and branch previews). Change the pages.dev name if the Pages
+# project is not called "baznas-tala".
+ALLOWED_DOMAINS = "baznastanahlaut.or.id, *.baznastanahlaut.or.id, baznas-tala.pages.dev, *.baznas-tala.pages.dev"

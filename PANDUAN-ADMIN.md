@@ -14,17 +14,31 @@ Halaman admin: **https://baznastanahlaut.or.id/admin**
 > | Delete      | Hapus                           |
 > | Upload      | Unggah file                     |
 > | Sign In     | Masuk                           |
+> | Authorize   | Izinkan                         |
 
 ## 1. Masuk ke halaman admin
 
-Anda membutuhkan akun GitHub yang sudah diberi akses ke website oleh pengelola teknis.
+### Akun yang dipakai
+
+Admin memakai **satu akun GitHub atas nama BAZNAS Kabupaten Tanah Laut**, dibuat dengan email resmi lembaga,
+bukan email pribadi. Akun ini diundang oleh pengelola teknis sebagai collaborator di repo website
+`baznas-tala` saja. Undangan masuk ke email resmi lembaga dan perlu diterima sekali.
+
+- Simpan kata sandi akun ini di tempat aman milik lembaga, dan ganti bila ada admin yang tidak bertugas lagi.
+- Nyalakan verifikasi dua langkah (two-factor authentication) di pengaturan akun GitHub.
+- Jangan pakai akun ini untuk keperluan lain.
+
+### Cara masuk
 
 1. Buka **https://baznastanahlaut.or.id/admin**.
-2. Pilih **Sign In with GitHub**, lalu masuk dengan akun GitHub Anda.
-   Bila pengelola teknis memberi Anda token, pilih **Sign In Using Access Token** dan tempel token itu.
-3. Setelah masuk, menu di sebelah kiri berisi **Berita**, **Program**, dan **Pengaturan website**.
+2. Tekan **Sign In with GitHub** (Masuk dengan GitHub).
+3. Jendela GitHub terbuka. Masuk dengan akun GitHub BAZNAS.
+4. Saat pertama kali, GitHub menanyakan izin untuk **Admin Website BAZNAS Tanah Laut**. Tekan **Authorize**.
+5. Setelah masuk, menu di sebelah kiri berisi **Berita**, **Program**, dan **Pengaturan website**.
 
-Jangan bagikan kata sandi atau token kepada siapa pun. Keluar dari halaman admin bila memakai komputer bersama.
+Bila jendela GitHub tidak muncul, izinkan pop-up untuk alamat website ini di browser, lalu ulangi.
+
+Jangan bagikan kata sandi kepada siapa pun. Keluar dari halaman admin bila memakai komputer bersama.
 
 ## 2. Menambah berita
 
@@ -64,13 +78,29 @@ Untuk menyembunyikan program tanpa menghapusnya, buka program itu, matikan **Ter
 2. Pada kolom gambar, pilih gambar baru dari komputer atau HP Anda, atau pilih gambar yang sudah pernah diunggah.
 3. Tekan **Save**.
 
-Tips:
+### Kecilkan foto sebelum diunggah
+
+Foto dari HP biasanya berukuran 3 sampai 8 MB, terlalu besar untuk website. Sebelum mengunggah:
+
+- **Lebar maksimal 1600 piksel.** Untuk foto berita dan program, ukuran ideal 1600 x 900 piksel.
+- **Ukuran file di bawah 1 MB.** Halaman admin menolak file di atas 5 MB.
+- **Format JPG atau PNG.** Halaman admin otomatis mengubahnya ke format WebP saat diunggah.
+
+Cara mengecilkan:
+
+- **Di komputer:** buka **squoosh.app** di browser, seret foto ke halaman, nyalakan **Resize**
+  lalu isi lebar `1600`, pilih format **MozJPEG** dengan kualitas sekitar `75`, lalu unduh hasilnya.
+- **Di HP:** gunakan fitur **Ubah ukuran** atau **Resize** di aplikasi galeri, atau aplikasi pengecil foto,
+  dengan lebar 1600 piksel.
+
+Periksa ukuran file sebelum mengunggah. Bila masih di atas 1 MB, turunkan kualitasnya sedikit.
+
+### Tips lain
 
 - Gunakan foto resmi milik BAZNAS atau foto yang sudah mendapat izin.
-- Untuk berita dan program, gunakan foto mendatar. Ukuran ideal 1600 x 900 piksel.
-- Foto yang diunggah otomatis diperkecil dan diubah ke format WebP agar website tetap cepat.
-- Ukuran file maksimal 5 MB.
-- Untuk foto pengurus, gunakan foto persegi (1:1).
+- Untuk berita dan program, gunakan foto mendatar.
+- Untuk foto pengurus, gunakan foto persegi (1:1), lebar 800 piksel sudah cukup.
+- Hindari foto wajah penerima bantuan tanpa izin, terutama anak-anak.
 
 ## 5. Mengubah rekening dan QRIS
 
