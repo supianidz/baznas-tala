@@ -1,0 +1,10 @@
+/* TEAM */
+Developer and designer: Supian M
+GitHub: https://github.com/supianidz
+Site: https://octopy.dev
+
+/* SITE */
+Built for: BAZNAS Kabupaten Tanah Laut
+Standards: HTML5, CSS3
+Components: Astro, TypeScript, Tailwind CSS, Sveltia CMS
+Software: Cloudflare Pages
