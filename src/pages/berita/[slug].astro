@@ -1,0 +1,88 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import Icon from '@/components/Icon.astro';
+import NewsCard from '@/components/NewsCard.astro';
+import SampleNotice from '@/components/SampleNotice.astro';
+import { formatDate, getNews, isoDate, newsCategory, type NewsEntry } from '@/lib/content';
+
+export const getStaticPaths = (async () => {
+  const news = await getNews();
+  return news.map((item) => ({ params: { slug: item.data.slug }, props: { item, news } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  item: NewsEntry;
+  news: NewsEntry[];
+}
+
+const { item, news } = Astro.props;
+const { title, summary, image, imageAlt, date, sample } = item.data;
+const category = newsCategory(item);
+const { Content } = await render(item);
+const related = news.filter((entry) => entry.id !== item.id).slice(0, 3);
+---
+
+<BaseLayout title={title} description={summary} image={image} type="article" publishedTime={date}>
+  <article>
+    <header class="border-b border-brand-100 bg-brand-50">
+      <div class="container-page py-10 sm:py-14">
+        <div class="mx-auto max-w-3xl">
+          <Breadcrumb items={[{ label: 'Berita', href: '/berita' }, { label: title }]} />
+          <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+            <span class="badge bg-white ring-1 ring-brand-100">{category.label}</span>
+            <time datetime={isoDate(date)} class="inline-flex items-center gap-1.5 font-medium text-ink-500">
+              <Icon name="CalendarDays" class="size-4" />
+              {formatDate(date)}
+            </time>
+          </div>
+          <h1 class="mt-4 text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">{title}</h1>
+          <p class="mt-4 text-base leading-7 text-ink-600 sm:text-lg sm:leading-8">{summary}</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="container-page section">
+      <div class="mx-auto max-w-3xl">
+        {sample && <div class="mb-8"><SampleNotice /></div>}
+        <img
+          src={image}
+          alt={imageAlt}
+          width="1200"
+          height="675"
+          decoding="async"
+          fetchpriority="high"
+          class="aspect-video w-full rounded-2xl border border-ink-100 bg-brand-50 object-cover"
+        />
+        <div class="prose-baznas mt-10">
+          <Content />
+        </div>
+        <div class="mt-12 border-t border-ink-100 pt-8">
+          <a href="/berita" class="btn btn-outline">
+            <Icon name="ArrowLeft" class="size-4" />
+            Kembali ke daftar berita
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="section border-t border-brand-100 bg-brand-50/60" aria-labelledby="berita-lainnya">
+        <div class="container-page">
+          <h2 id="berita-lainnya" class="text-2xl font-extrabold tracking-tight">
+            Berita lainnya
+          </h2>
+          <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((entry) => (
+              <NewsCard news={entry} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

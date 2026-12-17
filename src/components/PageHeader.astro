@@ -1,0 +1,23 @@
+---
+/** Page intro band used on every page except the home page. */
+import Breadcrumb from './Breadcrumb.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  eyebrow?: string;
+  breadcrumb?: { label: string; href?: string }[];
+}
+
+const { title, description, eyebrow, breadcrumb } = Astro.props;
+---
+
+<section class="border-b border-brand-100 bg-brand-50">
+  <div class="container-page py-10 sm:py-14">
+    {breadcrumb && <div class="mb-6"><Breadcrumb items={breadcrumb} /></div>}
+    {eyebrow && <p class="eyebrow mb-3">{eyebrow}</p>}
+    <h1 class="max-w-3xl text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">{title}</h1>
+    {description && <p class="mt-4 max-w-2xl text-base leading-7 text-ink-600 sm:text-lg sm:leading-8">{description}</p>}
+    <slot />
+  </div>
+</section>

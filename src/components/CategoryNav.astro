@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import { PROGRAM_CATEGORIES, type ProgramCategory } from '@/lib/categories';
+
+interface Props {
+  active?: ProgramCategory;
+}
+
+const { active } = Astro.props;
+const items = [
+  { href: '/program', label: 'Semua', icon: 'LayoutGrid', current: !active },
+  ...Object.entries(PROGRAM_CATEGORIES).map(([key, category]) => ({
+    href: `/program/kategori/${key}`,
+    label: category.label,
+    icon: category.icon,
+    current: key === active,
+  })),
+];
+---
+
+<nav aria-label="Kategori program" class="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+  <ul class="flex w-max gap-2 sm:w-auto sm:flex-wrap">
+    {
+      items.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={item.current ? 'page' : undefined}
+            class:list={[
+              'inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-semibold whitespace-nowrap transition-colors',
+              item.current
+                ? 'border-brand-600 bg-brand-600 text-white'
+                : 'border-ink-200 bg-white text-ink-700 hover:border-brand-200 hover:bg-brand-50 hover:text-brand-800',
+            ]}
+          >
+            <Icon name={item.icon} class="size-4" />
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

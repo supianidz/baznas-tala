@@ -1,0 +1,54 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CategoryNav from '@/components/CategoryNav.astro';
+import DonationCta from '@/components/DonationCta.astro';
+import Icon from '@/components/Icon.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import ProgramCard from '@/components/ProgramCard.astro';
+import { PROGRAM_CATEGORIES, PROGRAM_CATEGORY_KEYS, type ProgramCategory } from '@/lib/categories';
+import { getPrograms } from '@/lib/content';
+import { site } from '@/lib/site';
+
+export const getStaticPaths = (() => PROGRAM_CATEGORY_KEYS.map((kategori) => ({ params: { kategori } }))) satisfies GetStaticPaths;
+
+const key = Astro.params.kategori as ProgramCategory;
+const category = PROGRAM_CATEGORIES[key];
+const programs = (await getPrograms()).filter((program) => program.data.category === key);
+---
+
+<BaseLayout
+  title={`Program ${category.label}`}
+  description={`Program ${category.label.toLowerCase()} ${site.orgName}. ${category.description}`}
+>
+  <PageHeader
+    title={`Program ${category.label}`}
+    eyebrow="Kategori program"
+    description={category.description}
+    breadcrumb={[{ label: 'Program', href: '/program' }, { label: category.label }]}
+  />
+
+  <section class="section">
+    <div class="container-page">
+      <CategoryNav active={key} />
+      {
+        programs.length > 0 ? (
+          <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {programs.map((program) => <ProgramCard program={program} headingLevel="h2" />)}
+          </div>
+        ) : (
+          <div class="card mt-10 flex flex-col items-center px-6 py-14 text-center">
+            <span class="inline-flex size-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+              <Icon name={category.icon} />
+            </span>
+            <p class="mt-4 font-bold text-ink-900">Belum ada program di kategori ini</p>
+            <p class="mt-1 text-sm text-ink-500">Silakan lihat program di kategori lain.</p>
+            <a href="/program" class="btn btn-outline mt-6">Lihat semua program</a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <DonationCta />
+</BaseLayout>

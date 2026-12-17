@@ -1,0 +1,62 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  current: number;
+  total: number;
+  /** Builds the URL of a page number. */
+  href: (page: number) => string;
+}
+
+const { current, total, href } = Astro.props;
+const pages = Array.from({ length: total }, (_, index) => index + 1);
+const itemClass = 'inline-flex size-11 items-center justify-center rounded-xl border text-sm font-semibold transition-colors';
+---
+
+{
+  total > 1 && (
+    <nav aria-label="Navigasi halaman" class="mt-12 flex justify-center">
+      <ul class="flex flex-wrap items-center gap-2">
+        <li>
+          {current > 1 ? (
+            <a href={href(current - 1)} class:list={[itemClass, 'border-ink-200 text-ink-700 hover:bg-ink-50']} rel="prev">
+              <Icon name="ChevronLeft" />
+              <span class="sr-only">Halaman sebelumnya</span>
+            </a>
+          ) : (
+            <span class:list={[itemClass, 'border-ink-100 text-ink-300']} aria-hidden="true">
+              <Icon name="ChevronLeft" />
+            </span>
+          )}
+        </li>
+        {pages.map((page) => (
+          <li>
+            <a
+              href={href(page)}
+              aria-current={page === current ? 'page' : undefined}
+              class:list={[
+                itemClass,
+                page === current ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink-200 text-ink-700 hover:bg-ink-50',
+              ]}
+            >
+              <span class="sr-only">Halaman </span>
+              {page}
+            </a>
+          </li>
+        ))}
+        <li>
+          {current < total ? (
+            <a href={href(current + 1)} class:list={[itemClass, 'border-ink-200 text-ink-700 hover:bg-ink-50']} rel="next">
+              <Icon name="ChevronRight" />
+              <span class="sr-only">Halaman berikutnya</span>
+            </a>
+          ) : (
+            <span class:list={[itemClass, 'border-ink-100 text-ink-300']} aria-hidden="true">
+              <Icon name="ChevronRight" />
+            </span>
+          )}
+        </li>
+      </ul>
+    </nav>
+  )
+}

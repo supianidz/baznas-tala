@@ -1,0 +1,46 @@
+---
+import BrandIcon from './BrandIcon.astro';
+import Icon from './Icon.astro';
+import { isEmail, site, telHref, whatsappDisplay, whatsappLink } from '@/lib/site';
+
+interface Props {
+  /** Grid columns on large screens. */
+  columns?: 2 | 4;
+}
+
+const { columns = 4 } = Astro.props;
+const phoneHref = telHref(site.phone);
+const items = [
+  { icon: 'MapPin', label: 'Alamat', value: site.address, href: site.mapsUrl, external: true },
+  { icon: 'whatsapp', label: 'WhatsApp', value: whatsappDisplay(), href: whatsappLink(), external: true },
+  { icon: 'Phone', label: 'Telepon', value: site.phone, href: phoneHref },
+  { icon: 'Mail', label: 'Email', value: site.email, href: isEmail(site.email) ? `mailto:${site.email}` : null },
+  { icon: 'Clock', label: 'Jam layanan', value: site.serviceHours, href: null },
+];
+---
+
+<ul class:list={['grid gap-4 sm:grid-cols-2', columns === 4 ? 'lg:grid-cols-5' : 'lg:grid-cols-2']}>
+  {
+    items.map((item) => (
+      <li class="card flex gap-4 p-5">
+        <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+          {item.icon === 'whatsapp' ? <BrandIcon name="whatsapp" class="size-5" /> : <Icon name={item.icon} class="size-5" />}
+        </span>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold tracking-wide text-ink-500 uppercase">{item.label}</p>
+          {item.href ? (
+            <a
+              href={item.href}
+              class="mt-1 block text-sm leading-6 font-semibold break-words text-ink-900 hover:text-brand-700"
+              {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              {item.value}
+            </a>
+          ) : (
+            <p class="mt-1 text-sm leading-6 font-semibold break-words text-ink-900">{item.value}</p>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,110 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandIcon from '@/components/BrandIcon.astro';
+import Icon from '@/components/Icon.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import ProgramCard from '@/components/ProgramCard.astro';
+import SampleNotice from '@/components/SampleNotice.astro';
+import { getPrograms, programCategory, type ProgramEntry } from '@/lib/content';
+import { whatsappLink } from '@/lib/site';
+
+export const getStaticPaths = (async () => {
+  const programs = await getPrograms();
+  return programs.map((program) => ({ params: { slug: program.data.slug }, props: { program, programs } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  program: ProgramEntry;
+  programs: ProgramEntry[];
+}
+
+const { program, programs } = Astro.props;
+const { title, summary, image, imageAlt, category: categoryKey, sample } = program.data;
+const category = programCategory(program);
+const { Content } = await render(program);
+
+const related = programs
+  .filter((item) => item.id !== program.id)
+  .sort((a, b) => Number(b.data.category === categoryKey) - Number(a.data.category === categoryKey))
+  .slice(0, 3);
+const donateHref = `/donasi?program=${encodeURIComponent(title)}`;
+const askHref = whatsappLink(`Assalamu'alaikum, saya ingin bertanya tentang program "${title}".`);
+---
+
+<BaseLayout title={title} description={summary} image={image}>
+  <PageHeader
+    title={title}
+    description={summary}
+    breadcrumb={[
+      { label: 'Program', href: '/program' },
+      { label: category.label, href: `/program/kategori/${categoryKey}` },
+      { label: title },
+    ]}
+  >
+    <a href={`/program/kategori/${categoryKey}`} class="badge mt-6 h-8 gap-2 bg-white px-3.5 ring-1 ring-brand-100 hover:bg-brand-100">
+      <Icon name={category.icon} class="size-4" />
+      {category.label}
+    </a>
+  </PageHeader>
+
+  <section class="section">
+    <div class="container-page grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="min-w-0 lg:col-span-8">
+        {sample && <div class="mb-8"><SampleNotice /></div>}
+        <img
+          src={image}
+          alt={imageAlt}
+          width="1200"
+          height="675"
+          decoding="async"
+          fetchpriority="high"
+          class="aspect-video w-full rounded-2xl border border-ink-100 bg-brand-50 object-cover"
+        />
+        <div class="prose-baznas mt-10">
+          <Content />
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4">
+        <div class="card p-6 lg:sticky lg:top-24">
+          <span class="inline-flex size-11 items-center justify-center rounded-xl bg-gold-50 text-gold-600">
+            <Icon name="HandHeart" />
+          </span>
+          <h2 class="mt-5 text-lg font-bold">Dukung program ini</h2>
+          <p class="mt-2 text-sm leading-6 text-ink-600">
+            Salurkan zakat, infak, atau sedekah Anda untuk program ini melalui rekening resmi atau QRIS BAZNAS.
+          </p>
+          <div class="mt-6 flex flex-col gap-3">
+            <a href={donateHref} class="btn btn-primary w-full">
+              <Icon name="HandHeart" />
+              Donasi untuk program ini
+            </a>
+            <a href={askHref} target="_blank" rel="noopener noreferrer" class="btn btn-outline w-full">
+              <BrandIcon name="whatsapp" class="size-[18px]" />
+              Tanya admin
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="section border-t border-brand-100 bg-brand-50/60" aria-labelledby="program-lainnya">
+        <div class="container-page">
+          <h2 id="program-lainnya" class="text-2xl font-extrabold tracking-tight">
+            Program lainnya
+          </h2>
+          <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((item) => (
+              <ProgramCard program={item} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

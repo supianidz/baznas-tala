@@ -1,0 +1,8 @@
+---
+import NewsListing from '@/components/NewsListing.astro';
+import { getNews } from '@/lib/content';
+
+const news = await getNews();
+---
+
+<NewsListing news={news} page={1} />

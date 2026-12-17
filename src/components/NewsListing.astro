@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import NewsCard from './NewsCard.astro';
+import PageHeader from './PageHeader.astro';
+import Pagination from './Pagination.astro';
+import { NEWS_PAGE_SIZE, type NewsEntry } from '@/lib/content';
+import { site } from '@/lib/site';
+
+interface Props {
+  news: NewsEntry[];
+  page: number;
+}
+
+const { news, page } = Astro.props;
+const total = Math.max(1, Math.ceil(news.length / NEWS_PAGE_SIZE));
+const items = news.slice((page - 1) * NEWS_PAGE_SIZE, page * NEWS_PAGE_SIZE);
+const pageHref = (n: number) => (n === 1 ? '/berita' : `/berita/halaman/${n}`);
+const title = page === 1 ? 'Berita dan Kegiatan' : `Berita dan Kegiatan, halaman ${page}`;
+---
+
+<BaseLayout title={title} description={`Berita, kegiatan, dan pengumuman terbaru dari ${site.orgName}.`}>
+  <PageHeader
+    title="Berita dan Kegiatan"
+    eyebrow="Berita"
+    description="Kabar kegiatan, penyaluran, dan pengumuman terbaru dari BAZNAS Kabupaten Tanah Laut."
+    breadcrumb={page === 1 ? [{ label: 'Berita' }] : [{ label: 'Berita', href: '/berita' }, { label: `Halaman ${page}` }]}
+  />
+
+  <section class="section">
+    <div class="container-page">
+      {
+        items.length > 0 ? (
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((item) => (
+              <NewsCard news={item} headingLevel="h2" />
+            ))}
+          </div>
+        ) : (
+          <p class="text-ink-500">Belum ada berita yang diterbitkan.</p>
+        )
+      }
+      <Pagination current={page} total={total} href={pageHref} />
+    </div>
+  </section>
+</BaseLayout>

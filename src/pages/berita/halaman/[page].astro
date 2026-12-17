@@ -1,0 +1,24 @@
+---
+import type { GetStaticPaths } from 'astro';
+import NewsListing from '@/components/NewsListing.astro';
+import { getNews, NEWS_PAGE_SIZE, type NewsEntry } from '@/lib/content';
+
+// Page 1 lives at /berita; this route builds /berita/halaman/2 onwards.
+export const getStaticPaths = (async () => {
+  const news = await getNews();
+  const total = Math.ceil(news.length / NEWS_PAGE_SIZE);
+  return Array.from({ length: Math.max(0, total - 1) }, (_, index) => ({
+    params: { page: String(index + 2) },
+    props: { news },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  news: NewsEntry[];
+}
+
+const { news } = Astro.props;
+const page = Number(Astro.params.page);
+---
+
+<NewsListing news={news} page={page} />

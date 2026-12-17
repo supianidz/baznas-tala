@@ -1,0 +1,76 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandIcon from '@/components/BrandIcon.astro';
+import ContactList from '@/components/ContactList.astro';
+import Icon from '@/components/Icon.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { SOCIAL_LABELS, site, whatsappLink, type SocialKey } from '@/lib/site';
+
+const socials = (Object.keys(SOCIAL_LABELS) as SocialKey[]).map((key) => ({
+  key,
+  label: SOCIAL_LABELS[key],
+  url: site.social[key],
+}));
+---
+
+<BaseLayout title="Kontak" description={`Alamat, WhatsApp, email, jam layanan, dan media sosial ${site.orgName}.`}>
+  <PageHeader
+    title="Hubungi kami"
+    eyebrow="Kontak"
+    description="Silakan hubungi atau kunjungi kantor kami untuk konsultasi zakat, informasi program, dan konfirmasi donasi."
+    breadcrumb={[{ label: 'Kontak' }]}
+  />
+
+  <section class="section">
+    <div class="container-page grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <h2 class="text-xl font-extrabold tracking-tight sm:text-2xl">Informasi kontak</h2>
+        <div class="mt-5">
+          <ContactList columns={2} />
+        </div>
+      </div>
+
+      <div class="space-y-6 lg:col-span-4">
+        <div class="card p-6">
+          <h2 class="text-lg font-bold">Butuh bantuan cepat?</h2>
+          <p class="mt-2 text-sm leading-6 text-ink-600">Kirim pesan kepada admin melalui WhatsApp atau buka petunjuk arah ke kantor kami.</p>
+          <div class="mt-6 flex flex-col gap-3">
+            <a href={whatsappLink(`Assalamu'alaikum, saya ingin bertanya kepada ${site.orgName}.`)} target="_blank" rel="noopener noreferrer" class="btn btn-primary w-full">
+              <BrandIcon name="whatsapp" class="size-[18px]" />
+              Chat WhatsApp
+            </a>
+            <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline w-full">
+              <Icon name="Navigation" class="size-4" />
+              Petunjuk arah
+            </a>
+          </div>
+        </div>
+
+        <div class="card p-6">
+          <h2 class="text-lg font-bold">Media sosial</h2>
+          <ul class="mt-4 divide-y divide-ink-100">
+            {
+              socials.map((item) => (
+                <li class="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
+                  <span class="inline-flex items-center gap-3 text-sm font-semibold text-ink-800">
+                    <span class="inline-flex size-9 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                      <BrandIcon name={item.key} class="size-4" />
+                    </span>
+                    {item.label}
+                  </span>
+                  {item.url ? (
+                    <a href={item.url} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-brand-700 hover:text-brand-800">
+                      Kunjungi<span class="sr-only"> {item.label}</span>
+                    </a>
+                  ) : (
+                    <span class="text-sm text-ink-400">[Belum diisi]</span>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

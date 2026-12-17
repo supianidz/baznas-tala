@@ -1,0 +1,158 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactList from '@/components/ContactList.astro';
+import DonationCta from '@/components/DonationCta.astro';
+import Icon from '@/components/Icon.astro';
+import NewsCard from '@/components/NewsCard.astro';
+import ProgramCard from '@/components/ProgramCard.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import BrandIcon from '@/components/BrandIcon.astro';
+import { PROGRAM_CATEGORIES } from '@/lib/categories';
+import { getNews, getPrograms } from '@/lib/content';
+import { site, whatsappLink } from '@/lib/site';
+
+const programs = (await getPrograms()).slice(0, 3);
+const news = (await getNews()).slice(0, 3);
+
+const channels = [
+  { icon: 'Scale', title: 'Zakat', text: 'Kewajiban atas harta yang telah mencapai nisab dan haul, disalurkan kepada mustahik.' },
+  { icon: 'HandCoins', title: 'Infak', text: 'Harta yang dikeluarkan di luar zakat untuk kemaslahatan umum.' },
+  { icon: 'HandHeart', title: 'Sedekah', text: 'Pemberian sukarela dalam bentuk harta maupun kebaikan lainnya.' },
+];
+---
+
+<BaseLayout>
+  <section class="relative overflow-hidden border-b border-brand-100 bg-brand-50">
+    <svg class="pointer-events-none absolute inset-0 size-full text-brand-100" aria-hidden="true">
+      <defs>
+        <pattern id="hero-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="2" fill="currentColor"></circle>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#hero-dots)"></rect>
+    </svg>
+    <div class="container-page relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
+      <div class="lg:col-span-7">
+        <p class="inline-flex h-8 items-center gap-2 rounded-full border border-brand-200 bg-white px-3 text-xs font-semibold text-brand-700">
+          <span class="size-1.5 rounded-full bg-gold-500"></span>
+          {site.tagline}
+        </p>
+        <h1 class="mt-6 text-4xl leading-[1.1] font-extrabold tracking-tight sm:text-5xl">{site.heroTitle}</h1>
+        <p class="mt-6 max-w-xl text-base leading-7 text-ink-600 sm:text-lg sm:leading-8">{site.heroDescription}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/donasi" class="btn btn-primary h-12 px-6 text-base">
+            <Icon name="HandHeart" />
+            Donasi Sekarang
+          </a>
+          <a href="/program" class="btn btn-outline h-12 px-6 text-base">
+            Lihat Program
+            <Icon name="ArrowRight" />
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold">Salurkan melalui BAZNAS</h2>
+          <p class="mt-1 text-sm leading-6 text-ink-500">Tiga cara berbagi yang dapat Anda tunaikan.</p>
+          <ul class="mt-6 space-y-5">
+            {
+              channels.map((item) => (
+                <li class="flex gap-4">
+                  <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                    <Icon name={item.icon} />
+                  </span>
+                  <div>
+                    <p class="font-bold text-ink-900">{item.title}</p>
+                    <p class="mt-0.5 text-sm leading-6 text-ink-600">{item.text}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+          <a href="/donasi" class="mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-800">
+            Lihat rekening dan QRIS
+            <Icon name="ArrowRight" class="size-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="program-unggulan">
+    <div class="container-page">
+      <SectionHeading
+        id="program-unggulan"
+        eyebrow="Program"
+        title="Program unggulan"
+        description="Zakat, infak, dan sedekah disalurkan melalui lima bidang program untuk membantu mustahik di Kabupaten Tanah Laut."
+      >
+        <a href="/program" class="btn btn-outline shrink-0">
+          Semua program
+          <Icon name="ArrowRight" class="size-4" />
+        </a>
+      </SectionHeading>
+
+      <ul class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {
+          Object.entries(PROGRAM_CATEGORIES).map(([key, category]) => (
+            <li>
+              <a
+                href={`/program/kategori/${key}`}
+                class="flex h-full items-center gap-3 rounded-2xl border border-ink-100 bg-white p-4 text-sm font-semibold text-ink-800 transition-colors hover:border-brand-200 hover:bg-brand-50 hover:text-brand-800"
+              >
+                <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                  <Icon name={category.icon} />
+                </span>
+                {category.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {programs.map((program) => <ProgramCard program={program} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-y border-brand-100 bg-brand-50/60" aria-labelledby="berita-terbaru">
+    <div class="container-page">
+      <SectionHeading id="berita-terbaru" eyebrow="Berita dan Kegiatan" title="Kabar terbaru">
+        <a href="/berita" class="btn btn-outline shrink-0">
+          Semua berita
+          <Icon name="ArrowRight" class="size-4" />
+        </a>
+      </SectionHeading>
+      {
+        news.length > 0 ? (
+          <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {news.map((item) => <NewsCard news={item} />)}
+          </div>
+        ) : (
+          <p class="mt-10 text-ink-500">Belum ada berita yang diterbitkan.</p>
+        )
+      }
+    </div>
+  </section>
+
+  <DonationCta />
+
+  <section class="section pt-0" aria-labelledby="kontak-singkat">
+    <div class="container-page">
+      <SectionHeading id="kontak-singkat" eyebrow="Kontak" title="Hubungi kami" description="Ada pertanyaan tentang zakat atau program? Tim kami siap membantu.">
+        <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <BrandIcon name="whatsapp" class="size-[18px]" />
+            Chat WhatsApp
+          </a>
+          <a href="/kontak" class="btn btn-outline">Halaman kontak</a>
+        </div>
+      </SectionHeading>
+      <div class="mt-10">
+        <ContactList />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

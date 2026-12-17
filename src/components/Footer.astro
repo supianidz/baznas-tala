@@ -1,0 +1,97 @@
+---
+import BrandIcon from './BrandIcon.astro';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { PROGRAM_CATEGORIES } from '@/lib/categories';
+import { isEmail, site, socialLinks, whatsappDisplay, whatsappLink } from '@/lib/site';
+
+const links = [
+  { href: '/', label: 'Beranda' },
+  { href: '/profil', label: 'Profil' },
+  { href: '/program', label: 'Program' },
+  { href: '/berita', label: 'Berita dan Kegiatan' },
+  { href: '/donasi', label: 'Donasi' },
+  { href: '/kontak', label: 'Kontak' },
+];
+const socials = socialLinks();
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-brand-900 text-brand-100">
+  <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-4">
+      <Logo variant="light" />
+      <p class="mt-5 max-w-sm text-sm leading-6 text-brand-200">{site.description}</p>
+      {
+        socials.length > 0 && (
+          <ul class="mt-6 flex flex-wrap gap-2" aria-label="Media sosial">
+            {socials.map((item) => (
+              <li>
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex size-10 items-center justify-center rounded-xl bg-white/10 text-white transition-colors hover:bg-white/20"
+                >
+                  <BrandIcon name={item.key} class="size-[18px]" />
+                  <span class="sr-only">{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    <div class="lg:col-span-2">
+      <h2 class="text-sm font-bold text-white">Tautan</h2>
+      <ul class="mt-4 space-y-3 text-sm">
+        {links.map((link) => <li><a href={link.href} class="hover:text-white">{link.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="lg:col-span-2">
+      <h2 class="text-sm font-bold text-white">Program</h2>
+      <ul class="mt-4 space-y-3 text-sm">
+        {
+          Object.entries(PROGRAM_CATEGORIES).map(([key, category]) => (
+            <li>
+              <a href={`/program/kategori/${key}`} class="hover:text-white">
+                {category.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="lg:col-span-4">
+      <h2 class="text-sm font-bold text-white">Kontak</h2>
+      <ul class="mt-4 space-y-4 text-sm">
+        <li class="flex gap-3">
+          <Icon name="MapPin" class="mt-0.5 size-[18px] text-gold-300" />
+          <span>{site.address}</span>
+        </li>
+        <li class="flex gap-3">
+          <BrandIcon name="whatsapp" class="mt-0.5 size-[18px] text-gold-300" />
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" class="hover:text-white">{whatsappDisplay()}</a>
+        </li>
+        <li class="flex gap-3">
+          <Icon name="Mail" class="mt-0.5 size-[18px] text-gold-300" />
+          {isEmail(site.email) ? <a href={`mailto:${site.email}`} class="break-all hover:text-white">{site.email}</a> : <span>{site.email}</span>}
+        </li>
+        <li class="flex gap-3">
+          <Icon name="Clock" class="mt-0.5 size-[18px] text-gold-300" />
+          <span>{site.serviceHours}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-page flex flex-col gap-2 py-6 pr-20 text-xs text-brand-200 sm:flex-row sm:items-center sm:justify-between sm:pr-24">
+      <p>&copy; {year} {site.orgName}. Hak cipta dilindungi.</p>
+      <p>Zakat, infak, dan sedekah untuk kemaslahatan umat.</p>
+    </div>
+  </div>
+</footer>

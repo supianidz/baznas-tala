@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CategoryNav from '@/components/CategoryNav.astro';
+import DonationCta from '@/components/DonationCta.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import ProgramCard from '@/components/ProgramCard.astro';
+import { getPrograms } from '@/lib/content';
+import { site } from '@/lib/site';
+
+const programs = await getPrograms();
+---
+
+<BaseLayout title="Program" description={`Daftar program ${site.orgName} di bidang pendidikan, kesehatan, ekonomi, kemanusiaan, dan dakwah.`}>
+  <PageHeader
+    title="Program BAZNAS"
+    eyebrow="Program"
+    description="Program penyaluran zakat, infak, dan sedekah di bidang pendidikan, kesehatan, ekonomi, kemanusiaan, dan dakwah."
+    breadcrumb={[{ label: 'Program' }]}
+  />
+
+  <section class="section">
+    <div class="container-page">
+      <CategoryNav />
+      {
+        programs.length > 0 ? (
+          <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {programs.map((program) => <ProgramCard program={program} headingLevel="h2" />)}
+          </div>
+        ) : (
+          <p class="mt-10 text-ink-500">Belum ada program yang diterbitkan.</p>
+        )
+      }
+    </div>
+  </section>
+
+  <DonationCta />
+</BaseLayout>

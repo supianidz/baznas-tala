@@ -1,0 +1,260 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandIcon from '@/components/BrandIcon.astro';
+import Icon from '@/components/Icon.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { DONATION_TYPES } from '@/lib/categories';
+import { donation, site } from '@/lib/site';
+
+const steps = [
+  { icon: 'Landmark', title: 'Pilih rekening atau QRIS', text: 'Gunakan rekening resmi atau pindai QRIS BAZNAS di halaman ini.' },
+  { icon: 'ArrowRightLeft', title: 'Lakukan transfer', text: 'Transfer sesuai niat donasi Anda dan simpan bukti transfernya.' },
+  { icon: 'MessageCircleMore', title: 'Konfirmasi ke admin', text: 'Kirim konfirmasi dan bukti transfer melalui WhatsApp admin.' },
+];
+---
+
+<BaseLayout
+  title="Donasi"
+  description={`Salurkan zakat, infak, dan sedekah melalui rekening resmi dan QRIS ${site.orgName}, lalu konfirmasi melalui WhatsApp.`}
+>
+  <PageHeader
+    title="Tunaikan zakat, infak, dan sedekah"
+    eyebrow="Donasi"
+    description="Salurkan donasi melalui rekening resmi atau QRIS BAZNAS Kabupaten Tanah Laut, lalu konfirmasi kepada admin melalui WhatsApp."
+    breadcrumb={[{ label: 'Donasi' }]}
+  />
+
+  <section class="section pb-0" aria-labelledby="cara-donasi">
+    <div class="container-page">
+      <h2 id="cara-donasi" class="sr-only">Cara berdonasi</h2>
+      <ol class="grid gap-4 md:grid-cols-3">
+        {
+          steps.map((step, index) => (
+            <li class="card flex gap-4 p-5">
+              <span class="relative inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                <Icon name={step.icon} />
+                <span class="absolute -top-1.5 -right-1.5 inline-flex size-5 items-center justify-center rounded-full bg-gold-400 text-[11px] font-bold text-brand-950">
+                  {index + 1}
+                </span>
+              </span>
+              <div>
+                <p class="font-bold text-ink-900">{step.title}</p>
+                <p class="mt-1 text-sm leading-6 text-ink-600">{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page grid items-start gap-8 lg:grid-cols-12">
+      <div class="space-y-8 lg:col-span-7">
+        <div>
+          <h2 class="text-xl font-extrabold tracking-tight sm:text-2xl">Rekening resmi</h2>
+          <ul class="mt-5 grid gap-4">
+            {
+              donation.accounts.map((account) => (
+                <li class="card p-5 sm:p-6">
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <p class="inline-flex items-center gap-2 text-sm font-semibold text-ink-700">
+                      <Icon name="Landmark" class="size-[18px] text-brand-700" />
+                      {account.bank}
+                    </p>
+                    <span class="badge">{account.purpose}</span>
+                  </div>
+                  <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div class="min-w-0">
+                      <p class="text-xs font-medium text-ink-500">Nomor rekening</p>
+                      <p class="mt-1 text-2xl font-extrabold tracking-wide text-ink-900 tabular-nums">{account.number}</p>
+                      <p class="mt-1 text-sm text-ink-600">a.n. {account.holder}</p>
+                    </div>
+                    <button type="button" class="btn btn-outline shrink-0" data-copy={account.number.replace(/[\s-]/g, '')}>
+                      <span class="inline-flex items-center gap-2" data-copy-idle>
+                        <Icon name="Copy" class="size-4" />
+                        Salin nomor
+                      </span>
+                      <span class="hidden items-center gap-2 text-brand-700" data-copy-done>
+                        <Icon name="Check" class="size-4" />
+                        Tersalin
+                      </span>
+                    </button>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-extrabold tracking-tight sm:text-2xl">QRIS</h2>
+          <div class="card mt-5 flex flex-col items-center gap-6 p-5 sm:flex-row sm:items-center sm:p-6">
+            <img
+              src={donation.qrisImage}
+              alt={`Kode QRIS ${site.orgName}`}
+              width="480"
+              height="480"
+              loading="lazy"
+              decoding="async"
+              class="size-56 shrink-0 rounded-xl border border-ink-100 bg-white object-contain"
+            />
+            <div class="text-center sm:text-left">
+              <p class="font-bold text-ink-900">{donation.qrisCaption}</p>
+              <p class="mt-2 text-sm leading-6 text-ink-600">
+                Pindai kode QRIS dengan aplikasi bank atau dompet digital yang mendukung QRIS.
+              </p>
+              <a href={donation.qrisImage} download class="btn btn-outline mt-5">
+                <Icon name="Download" class="size-4" />
+                Unduh QRIS
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {
+          donation.note && (
+            <p class="flex gap-3 rounded-xl border border-brand-100 bg-brand-50 px-4 py-3 text-sm leading-6 text-brand-800">
+              <Icon name="ShieldCheck" class="mt-0.5 size-5" />
+              <span>{donation.note}</span>
+            </p>
+          )
+        }
+      </div>
+
+      <div class="lg:sticky lg:top-24 lg:col-span-5">
+        <form class="card p-5 sm:p-6" data-confirm-form aria-labelledby="konfirmasi-judul">
+          <span class="inline-flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+            <BrandIcon name="whatsapp" class="size-5" />
+          </span>
+          <h2 id="konfirmasi-judul" class="mt-5 text-xl font-extrabold tracking-tight">Konfirmasi donasi</h2>
+          <p class="mt-2 text-sm leading-6 text-ink-600">
+            Isian ini hanya untuk menyusun pesan WhatsApp. Data tidak disimpan di website.
+          </p>
+
+          <fieldset class="mt-6">
+            <legend class="field-label">Jenis donasi</legend>
+            <div class="grid grid-cols-3 gap-2">
+              {
+                DONATION_TYPES.map((type, index) => (
+                  <label class="relative">
+                    <input type="radio" name="jenis" value={type} checked={index === 0} class="peer sr-only" />
+                    <span class="flex h-11 cursor-pointer items-center justify-center rounded-xl border border-ink-200 text-sm font-semibold text-ink-700 transition-colors peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-600 hover:border-brand-300">
+                      {type}
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <div class="mt-5">
+            <label for="nama" class="field-label">Nama <span class="font-normal text-ink-400">(opsional)</span></label>
+            <input id="nama" name="nama" type="text" autocomplete="name" maxlength="80" class="field-input" placeholder="Hamba Allah" />
+          </div>
+
+          <div class="mt-5">
+            <label for="nominal" class="field-label">Nominal <span class="font-normal text-ink-400">(opsional)</span></label>
+            <div class="relative">
+              <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-sm font-semibold text-ink-500">Rp</span>
+              <input id="nominal" name="nominal" type="text" inputmode="numeric" autocomplete="off" maxlength="15" class="field-input pl-11" placeholder="0" />
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <label for="program" class="field-label">Program <span class="font-normal text-ink-400">(opsional)</span></label>
+            <input id="program" name="program" type="text" maxlength="120" class="field-input" placeholder="Contoh: bantuan pendidikan" />
+          </div>
+
+          <button type="submit" class="btn btn-primary mt-6 h-12 w-full text-base">
+            <BrandIcon name="whatsapp" class="size-5" />
+            Konfirmasi via WhatsApp
+          </button>
+          <p class="mt-3 text-center text-xs leading-5 text-ink-500">Lampirkan bukti transfer di percakapan WhatsApp.</p>
+          <noscript>
+            <p class="mt-3 text-center text-xs text-ink-500">Aktifkan JavaScript untuk menyusun pesan otomatis.</p>
+          </noscript>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <p class="sr-only" aria-live="polite" data-copy-status></p>
+</BaseLayout>
+
+<script define:vars={{ whatsapp: site.whatsapp, orgName: site.orgName }}>
+  const status = document.querySelector('[data-copy-status]');
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+  }
+
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    const idle = button.querySelector('[data-copy-idle]');
+    const done = button.querySelector('[data-copy-done]');
+    let timer;
+    button.addEventListener('click', async () => {
+      try {
+        await copyText(button.dataset.copy);
+        idle.classList.add('hidden');
+        done.classList.remove('hidden');
+        done.classList.add('inline-flex');
+        if (status) status.textContent = 'Nomor rekening tersalin.';
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          done.classList.add('hidden');
+          done.classList.remove('inline-flex');
+          idle.classList.remove('hidden');
+        }, 2000);
+      } catch {
+        if (status) status.textContent = 'Gagal menyalin. Salin nomor rekening secara manual.';
+      }
+    });
+  });
+
+  const form = document.querySelector('[data-confirm-form]');
+  if (form) {
+    const nominal = form.querySelector('#nominal');
+    const program = form.querySelector('#program');
+
+    const fromQuery = new URLSearchParams(window.location.search).get('program');
+    if (fromQuery && program) program.value = fromQuery.slice(0, 120);
+
+    nominal?.addEventListener('input', () => {
+      const digits = nominal.value.replace(/\D/g, '').replace(/^0+/, '');
+      nominal.value = digits ? Number(digits).toLocaleString('id-ID') : '';
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const lines = [
+        `Assalamu'alaikum, saya ingin mengonfirmasi donasi kepada ${orgName}.`,
+        '',
+        `Jenis donasi: ${data.get('jenis')}`,
+      ];
+      const name = String(data.get('nama') || '').trim();
+      const amount = String(data.get('nominal') || '').trim();
+      const programName = String(data.get('program') || '').trim();
+      if (name) lines.push(`Nama: ${name}`);
+      if (amount) lines.push(`Nominal: Rp${amount}`);
+      if (programName) lines.push(`Program: ${programName}`);
+      lines.push('', 'Bukti transfer saya lampirkan di percakapan ini. Terima kasih.');
+
+      const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+</script>

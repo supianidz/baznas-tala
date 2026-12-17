@@ -1,0 +1,91 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DonationCta from '@/components/DonationCta.astro';
+import Icon from '@/components/Icon.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { profile, site } from '@/lib/site';
+---
+
+<BaseLayout title="Profil" description={`Tentang ${site.orgName}: profil lembaga, visi dan misi, serta struktur pengurus.`}>
+  <PageHeader
+    title={`Tentang ${site.orgName}`}
+    eyebrow="Profil"
+    description="Mengenal lembaga, visi dan misi, serta pengurus yang mengelola zakat, infak, dan sedekah di Kabupaten Tanah Laut."
+    breadcrumb={[{ label: 'Profil' }]}
+  />
+
+  <section class="section" aria-labelledby="tentang">
+    <div class="container-page grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow mb-3">Tentang kami</p>
+        <h2 id="tentang" class="text-2xl leading-tight font-extrabold tracking-tight sm:text-3xl">Lembaga resmi pengelola zakat</h2>
+      </div>
+      <div class="space-y-5 text-base leading-8 text-ink-700 lg:col-span-8">
+        {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-y border-brand-100 bg-brand-50/60" aria-labelledby="visi-misi">
+    <div class="container-page">
+      <SectionHeading id="visi-misi" eyebrow="Arah lembaga" title="Visi dan misi" />
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <div class="card p-6 sm:p-8">
+          <span class="inline-flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+            <Icon name="Eye" />
+          </span>
+          <h3 class="mt-5 text-lg font-bold">Visi</h3>
+          <p class="mt-3 text-base leading-7 text-ink-700">{profile.vision}</p>
+        </div>
+        <div class="card p-6 sm:p-8">
+          <span class="inline-flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+            <Icon name="Target" />
+          </span>
+          <h3 class="mt-5 text-lg font-bold">Misi</h3>
+          <ol class="mt-3 space-y-3">
+            {
+              profile.missions.map((mission, index) => (
+                <li class="flex gap-3 text-base leading-7 text-ink-700">
+                  <span class="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white">
+                    {index + 1}
+                  </span>
+                  <span>{mission}</span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pengurus">
+    <div class="container-page">
+      <SectionHeading id="pengurus" eyebrow="Struktur organisasi" title="Pimpinan BAZNAS Kabupaten Tanah Laut" />
+      <ul class="mt-10 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-5">
+        {
+          profile.leaders.map((leader) => (
+            <li class="card overflow-hidden">
+              <img
+                src={leader.photo}
+                alt={`Foto ${leader.name}`}
+                width="400"
+                height="400"
+                loading="lazy"
+                decoding="async"
+                class="aspect-square w-full bg-brand-50 object-cover"
+              />
+              <div class="p-4 sm:p-5">
+                <p class="text-sm leading-snug font-bold text-ink-900 sm:text-base">{leader.name}</p>
+                <p class="mt-1 text-xs font-medium text-brand-700 sm:text-sm">{leader.position}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <DonationCta />
+</BaseLayout>
